@@ -97,7 +97,7 @@ export default function Question({ s, setSession, pool, country, isLast, getMs =
               {input === 'type' ? (
                 <input id={`in-${f}`} ref={i === 0 ? firstRef : null} value={answers[f] ?? ''} readOnly={!!last}
                   onChange={(e) => { setAnswers({ ...answers, [f]: e.target.value }); clearOffer(f); }}
-                  autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+                  autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} maxLength={60}
                   placeholder={hintText ? hintText[f] : ''} />
               ) : (
                 <div className="options" role="group" aria-labelledby={`lbl-${f}`}>
