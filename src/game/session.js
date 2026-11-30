@@ -18,6 +18,7 @@ export function createSession(allCountries, settings, rng = Math.random) {
     bestStreak: 0,
     hintUsed: false,
     missed: [],      // iso3 codes answered wrong or skipped
+    history: [],     // one entry per answered question: { iso3, allCorrect, hinted }
     last: null,      // result of the last submitted answer
     finished: deck.length === 0,
   };
@@ -60,6 +61,7 @@ export function submit(s, answers) {
     streak,
     bestStreak: Math.max(s.bestStreak, streak),
     missed: allCorrect ? s.missed : [...s.missed, country.iso3],
+    history: [...s.history, { iso3: country.iso3, allCorrect, hinted: s.hintUsed }],
     last: { iso3: country.iso3, parts, allCorrect, points },
   };
 }
@@ -73,6 +75,7 @@ export function skip(s) {
     maxScore: s.maxScore + fields.length,
     streak: 0,
     missed: [...s.missed, country.iso3],
+    history: [...s.history, { iso3: country.iso3, allCorrect: false, hinted: s.hintUsed }],
     last: { iso3: country.iso3, parts: {}, allCorrect: false, points: 0, skipped: true },
   };
 }
@@ -87,7 +90,7 @@ export function reviewMissed(s, allCountries, rng = Math.random) {
   const ids = new Set(s.missed);
   const base = createSession(allCountries, s.settings, rng);
   const deck = base.deck.filter((c) => ids.has(c.iso3));
-  return { ...base, deck, finished: deck.length === 0 };
+  return { ...base, deck, review: true, finished: deck.length === 0 };
 }
 
 // Near misses for the typed answers, per field: { country?: {iso3, label}, capital?: {...} }.

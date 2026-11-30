@@ -1,6 +1,9 @@
 import { useMemo } from 'react';
 import countries from '../data/countries.json';
 import { playable } from '../game/deck.js';
+import { DAILY_LENGTH, dateKey } from '../game/daily.js';
+import { dailyStreak } from '../game/stats.js';
+import ShareButton from './ShareButton.jsx';
 
 const CATEGORY_LABELS = [
   ['country', 'Countries'],
@@ -31,7 +34,31 @@ function Choice({ legend, value, options, onChange }) {
   );
 }
 
-export default function Setup({ settings, onChange, onStart }) {
+function DailyCard({ stats, onDaily }) {
+  const today = dateKey();
+  const entry = stats.daily[today];
+  const streak = dailyStreak(stats, today);
+  return (
+    <section className="daily" aria-labelledby="daily-h">
+      <h2 id="daily-h">Daily challenge</h2>
+      {entry ? (
+        <>
+          <p className="daily-line">Today: <strong>{entry.score} of {entry.max}</strong> <span className="marks">{entry.marks}</span></p>
+          <p className="note">Come back tomorrow for a new set.{streak > 1 ? ` Daily streak: ${streak} days.` : ''}</p>
+          <div className="actions"><ShareButton day={today} entry={entry} className="quiet" /></div>
+        </>
+      ) : (
+        <>
+          <p className="daily-line">Ten outlines, the same for everyone today. Name each country.</p>
+          <p className="note">{streak > 0 ? `Daily streak: ${streak} ${streak === 1 ? 'day' : 'days'}. Play today to keep it.` : 'Play every day to build a streak.'}</p>
+          <div className="actions"><button type="button" className="primary" onClick={onDaily}>Play today’s {DAILY_LENGTH}</button></div>
+        </>
+      )}
+    </section>
+  );
+}
+
+export default function Setup({ settings, onChange, onStart, stats, onDaily }) {
   const set = (patch) => onChange({ ...settings, ...patch });
   const ready = useMemo(() => countries.filter((c) => playable(c, settings)).length, [settings]);
   // No region picked means the whole world, so "World" is on exactly when the list is empty.
@@ -42,6 +69,10 @@ export default function Setup({ settings, onChange, onStart }) {
     <main className="setup">
       <h1>Whereabouts</h1>
       <p className="lede">Name the country or its capital from a shape or a flag.</p>
+      {stats.bestStreak > 0 && <p className="best">Best streak: {stats.bestStreak} in a row</p>}
+
+      <DailyCard stats={stats} onDaily={onDaily} />
+      <h2 className="free-h">Free play</h2>
 
       <Choice legend="You see" value={settings.clue} onChange={(clue) => set({ clue })}
         options={[['outline', 'Outline'], ['flag', 'Flag'], ['both', 'Both']]} />

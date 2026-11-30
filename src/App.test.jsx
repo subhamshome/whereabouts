@@ -255,7 +255,8 @@ describe('setup is not saved', () => {
     render(<App />);
     expect(see('Outline').checked).toBe(true);
     expect(screen.getByRole('button', { name: 'World' }).getAttribute('aria-pressed')).toBe('true');
-    expect(localStorage.length).toBe(0);                          // nothing is saved
+    // Only results are remembered (streaks, daily), never the choices made on the home page.
+    expect(localStorage.getItem('whereabouts:stats:v1') ?? '').not.toMatch(/Europe|flag|clue/);
   });
 });
 
@@ -297,5 +298,24 @@ describe('region chips', () => {
       expect(screen.queryByText(/Nothing matches/), name).toBeNull();
       await user.click(screen.getByRole('button', { name }));       // untick again
     }
+  });
+});
+
+describe('daily challenge and streaks', () => {
+  it('plays today\'s ten, saves the result and shows it on the home page', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Play today/ }));
+    for (let i = 0; i < 10; i++) {
+      await user.click(screen.getByRole('button', { name: 'Skip' }));
+      await user.click(screen.getByRole('button', { name: i === 9 ? 'See results' : 'Next' }));
+    }
+    expect(screen.getByText('0 of 10')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Share result' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Play again' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Home' }));
+    expect(screen.getByText(/Come back tomorrow/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Play today/ })).toBeNull();
+    expect(JSON.parse(localStorage.getItem('whereabouts:stats:v1')).daily).toBeTruthy();
   });
 });

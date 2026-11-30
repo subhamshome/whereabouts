@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import countries from './data/countries.json';
 import { createSession, reviewMissed } from './game/session.js';
+import { createDailySession, dateKey } from './game/daily.js';
+import { loadStats, saveStats, recordGame, recordDaily } from './game/stats.js';
 import Setup from './components/Setup.jsx';
 import Play from './components/Play.jsx';
 import Results from './components/Results.jsx';
@@ -26,19 +28,35 @@ function Credits() {
 export default function App() {
   const [settings, setSettings] = useState(DEFAULTS);
   const [session, setSession] = useState(null);
+  const [stats, setStats] = useState(loadStats);
+  const [news, setNews] = useState(null); // what was new about the game that just ended
 
-  const start = () => {
-    setSession(createSession(countries, settings));
+  // Every session change goes through here, so a game is counted exactly once, when it ends.
+  const update = (next) => {
+    if (next?.finished && session && !session.finished) {
+      const done = recordGame(stats, next);
+      let st = done.stats;
+      if (next.daily && next.history.length === next.deck.length) st = recordDaily(st, next.daily, next);
+      saveStats(st);
+      setStats(st);
+      setNews(done.news);
+    }
+    setSession(next);
   };
 
+  const start = () => update(createSession(countries, settings));
+  const startDaily = () => update(createDailySession(countries, dateKey()));
+
   let screen;
-  if (!session) screen = <Setup settings={settings} onChange={setSettings} onStart={start} />;
-  else if (session.finished) {
-    screen = <Results session={session} onSettings={() => setSession(null)}
-      onAgain={() => setSession(createSession(countries, session.settings))}
-      onReview={() => setSession(reviewMissed(session, countries))} />;
+  if (!session) {
+    screen = <Setup settings={settings} onChange={setSettings} onStart={start}
+      stats={stats} onDaily={startDaily} />;
+  } else if (session.finished) {
+    screen = <Results session={session} stats={stats} news={news} onSettings={() => update(null)}
+      onAgain={() => update(createSession(countries, session.settings))}
+      onReview={() => update(reviewMissed(session, countries))} />;
   } else {
-    screen = <Play session={session} setSession={setSession} onQuit={() => setSession({ ...session, finished: true })} />;
+    screen = <Play session={session} setSession={update} onQuit={() => update({ ...session, finished: true })} />;
   }
   return <>{screen}<Credits /></>;
 }
