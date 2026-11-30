@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import countries from '../data/countries.json';
 import { playable } from '../game/deck.js';
-import { DAILY_MODES, dateKey } from '../game/daily.js';
+import { DAILY_MODES, dateKey, dailyShareText } from '../game/daily.js';
 import { dailyStreak, dayEntries } from '../game/stats.js';
 import { fmtClock, fmtTime } from '../game/analytics.js';
 import ShareButton from './ShareButton.jsx';
@@ -62,6 +62,9 @@ function DailyCard({ stats, onDaily }) {
           );
         })}
       </ul>
+      {Object.keys(done).length > 0 && (
+        <ShareButton text={dailyShareText(today, done, window.location.origin)} label="Share all results" className="quiet small" />
+      )}
       <p className="note">{streak > 0
         ? `Daily streak: ${streak} ${streak === 1 ? 'day' : 'days'}.${Object.keys(done).length ? ' Come back tomorrow for new sets.' : ' Play today to keep it.'}`
         : 'Play any daily to start a streak.'}</p>
@@ -91,12 +94,12 @@ export default function Setup({ settings, onChange, onStart, stats, onDaily }) {
       <DailyCard stats={stats} onDaily={onDaily} />
       <h2 className="free-h">Free play</h2>
 
-      <Choice legend="You see" value={settings.clue} onChange={(clue) => set({ clue })}
+      <Choice legend="Clue" value={settings.clue} onChange={(clue) => set({ clue })}
         options={[['outline', 'Outline'], ['flag', 'Flag'], ['both', 'Both']]} />
-      <Choice legend="You name" value={settings.guess} onChange={(guess) => set({ guess })}
+      <Choice legend="Identify" value={settings.guess} onChange={(guess) => set({ guess })}
         options={[['country', 'Country'], ['capital', 'Capital'], ['both', 'Both']]} />
-      <Choice legend="You answer by" value={settings.input} onChange={(input) => set({ input })}
-        options={[['type', 'Typing'], ['choice', 'Choosing']]} />
+      <Choice legend="Answer format" value={settings.input} onChange={(input) => set({ input })}
+        options={[['type', 'Type'], ['choice', 'Multiple choice']]} />
 
       <fieldset className="choice">
         <legend>Where</legend>

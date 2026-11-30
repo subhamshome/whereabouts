@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import countries from '../data/countries.json';
-import { createDailySession, seededRng, dateKey, marksFor, shareText, DAILY_LENGTH } from './daily.js';
+import { createDailySession, seededRng, dateKey, marksFor, shareText, dailyShareText, DAILY_LENGTH } from './daily.js';
 import { emptyStats, recordGame, recordDaily, dailyStreak, dayEntries, shiftDay, settingsKey } from './stats.js';
 import { createSession, submit, skip, next, currentCountry } from './session.js';
 
@@ -39,6 +39,14 @@ describe('daily challenge', () => {
       .toBe('Whereabouts 2026-11-30  8/10\n🟩🟥\nhttps://x.app');
     expect(shareText('2026-11-30', { mode: 'flag', score: 8, max: 10, marks: '🟩' }))
       .toBe('Whereabouts 2026-11-30 (Flag)  8/10\n🟩');
+  });
+});
+
+describe('daily share text', () => {
+  it('lists all three modes and leaves unplayed ones blank', () => {
+    const done = { outline: { score: 8, max: 10, marks: '🟩🟥', ms: 72000 }, both: { score: 5, max: 10, marks: '🟨' } };
+    expect(dailyShareText('2026-11-30', done, 'https://x.app')).toBe(
+      'Whereabouts 2026-11-30\n\nOutline  8/10 in 1:12\n🟩🟥\n\nFlag\n\nOutline and flag  5/10\n🟨\n\nhttps://x.app');
   });
 });
 

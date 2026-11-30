@@ -45,3 +45,12 @@ export const marksFor = (history) =>
 
 export const shareText = (key, entry, url = '') =>
   `Whereabouts ${key}${entry.mode && entry.mode !== 'outline' ? ` (${modeLabel(entry.mode)})` : ''}  ${entry.score}/${entry.max}${entry.ms ? ` in ${fmtClock(entry.ms)}` : ''}\n${entry.marks}${url ? `\n${url}` : ''}`;
+
+// One message for the whole day: every daily mode in order, with the ones not played left blank.
+export const dailyShareText = (key, done, url = '') =>
+  [`Whereabouts ${key}`,
+    ...DAILY_MODES.map(([mode, label]) => {
+      const e = done[mode];
+      return e ? `${label}  ${e.score}/${e.max}${e.ms ? ` in ${fmtClock(e.ms)}` : ''}\n${e.marks}` : label;
+    }),
+    ...(url ? [url] : [])].join('\n\n');

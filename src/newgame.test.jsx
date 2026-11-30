@@ -11,7 +11,7 @@ it('New game works after playing a whole game to the end', async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.click(screen.getByLabelText('Flag'));
-  await user.click(screen.getByLabelText('Choosing'));
+  await user.click(screen.getByLabelText('Multiple choice'));
   await user.click(screen.getByRole('button', { name: 'Oceania' }));
   await user.click(screen.getByLabelText(/^Territories/));
   await user.click(screen.getByLabelText(/^Disputed/));

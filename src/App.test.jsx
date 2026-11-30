@@ -9,9 +9,9 @@ afterEach(() => { cleanup(); localStorage.clear(); });
 async function start(user, { clue, guess, input, region = 'Europe' }) {
   const pick = (group, label) =>
     user.click(within(screen.getByRole('group', { name: group })).getByLabelText(label));
-  await pick('You see', clue);
-  await pick('You name', guess);
-  await pick('You answer by', input);
+  await pick('Clue', clue);
+  await pick('Identify', guess);
+  await pick('Answer format', input);
   await user.click(screen.getByRole('button', { name: region }));
   await user.click(screen.getByRole('button', { name: 'Start' }));
 }
@@ -21,7 +21,7 @@ describe('app flow', () => {
     const user = userEvent.setup();
     render(<App />);
     expect(screen.getByText(/places ready/)).toBeTruthy();
-    await start(user, { clue: 'Outline', guess: 'Country', input: 'Typing' });
+    await start(user, { clue: 'Outline', guess: 'Country', input: 'Type' });
     expect(document.querySelector('.outline-land').getAttribute('d').length).toBeGreaterThan(20);
     await user.type(screen.getByLabelText('Country'), 'zzzz{Enter}');
     expect(screen.getByRole('status').textContent).toMatch(/Not quite/);
@@ -32,7 +32,7 @@ describe('app flow', () => {
   it('scores a correct typed answer on a flag', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await start(user, { clue: 'Flag', guess: 'Both', input: 'Typing' });
+    await start(user, { clue: 'Flag', guess: 'Both', input: 'Type' });
     expect(screen.getByAltText('Flag to identify').getAttribute('src')).toMatch(/flags\/.+\.svg/);
     // Skip, to read the answer from the verdict, then it must count as missed.
     await user.click(screen.getByRole('button', { name: 'Skip' }));
@@ -42,7 +42,7 @@ describe('app flow', () => {
   it('multiple choice: picking the right option auto-submits', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await start(user, { clue: 'Flag', guess: 'Country', input: 'Choosing' });
+    await start(user, { clue: 'Flag', guess: 'Country', input: 'Multiple choice' });
     const group = screen.getByRole('group');
     expect(within(group).getAllByRole('button')).toHaveLength(4);
     await user.click(within(group).getAllByRole('button')[0]);
@@ -52,7 +52,7 @@ describe('app flow', () => {
   it('ending a game shows results, and new game returns to setup', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await start(user, { clue: 'Flag', guess: 'Country', input: 'Typing' });
+    await start(user, { clue: 'Flag', guess: 'Country', input: 'Type' });
     await user.click(screen.getByRole('button', { name: 'Skip' }));
     await user.click(screen.getByRole('button', { name: 'End game' }));
     expect(screen.getByText('To revisit (1)')).toBeTruthy();
@@ -82,7 +82,7 @@ describe('results buttons', () => {
   it('Play again starts a fresh game with the same settings', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await start(user, { clue: 'Flag', guess: 'Capital', input: 'Typing' });
+    await start(user, { clue: 'Flag', guess: 'Capital', input: 'Type' });
     const total = screen.getByText(/1 of \d+/).textContent;
     await user.click(screen.getByRole('button', { name: 'Skip' }));
     await user.click(screen.getByRole('button', { name: 'End game' }));
@@ -97,7 +97,7 @@ describe('choosing shows the current pick', () => {
   it('highlights a picked option while the other question is still open', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await start(user, { clue: 'Flag', guess: 'Both', input: 'Choosing' });
+    await start(user, { clue: 'Flag', guess: 'Both', input: 'Multiple choice' });
     const [countryGroup, capitalGroup] = screen.getAllByRole('group');
     const first = within(countryGroup).getAllByRole('button')[0];
     expect(first.className).not.toMatch(/picked/);
@@ -119,7 +119,7 @@ describe('outline and flag together', () => {
   it('shows both the outline and the flag', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await start(user, { clue: 'Both', guess: 'Country', input: 'Typing' });
+    await start(user, { clue: 'Both', guess: 'Country', input: 'Type' });
     expect(document.querySelector('.outline-land')).toBeTruthy();
     expect(screen.getByAltText('Flag to identify')).toBeTruthy();
     expect(screen.getByRole('img', { name: /Outline of a country/ })).toBeTruthy();
@@ -146,7 +146,7 @@ describe('tiny islands stay visible', () => {
 
 describe('location globe button', () => {
   async function begin(user, clue = 'Outline') {
-    await user.click(within(screen.getByRole('group', { name: 'You see' })).getByLabelText(clue));
+    await user.click(within(screen.getByRole('group', { name: 'Clue' })).getByLabelText(clue));
     await user.click(screen.getByRole('button', { name: 'Europe' }));
     await user.click(screen.getByRole('button', { name: 'Start' }));
   }
@@ -241,7 +241,7 @@ describe('World and regions', () => {
 describe('setup is not saved', () => {
   it('choices survive Home within a visit but reset on refresh', async () => {
     const user = userEvent.setup();
-    const see = (l) => within(screen.getByRole('group', { name: 'You see' })).getByLabelText(l);
+    const see = (l) => within(screen.getByRole('group', { name: 'Clue' })).getByLabelText(l);
     const { unmount } = render(<App />);
     expect(see('Outline').checked).toBe(true);
     await user.click(see('Flag'));
