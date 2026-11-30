@@ -64,6 +64,12 @@ The build is a folder of static files, so any static host works. The game is hos
 3. Set Build command `npm run build` and Publish directory `dist`.
 4. Deploy. Each push to `main` redeploys. If a build fails on the Node version, set the environment variable `NODE_VERSION` to `20`.
 
+To spend fewer deploys, Netlify's production branch is `release`, not `main`. Push to `main` as often as you like (nothing deploys), and when you want friends to see the changes run:
+
+```bash
+npm run release   # tests, pushes main, and moves release to it
+```
+
 A site made by dragging the `dist` folder onto Netlify cannot be linked to Git later, so use **Import from Git** from the start.
 
 Before you share the link, read [DATA_CREDITS.md](DATA_CREDITS.md). The map data comes from Eurostat GISCO, geoBoundaries and Natural Earth, and the names and capitals from mledoze/countries. Some of these ask for attribution, and the ODbL data asks for share-alike. The page already shows a credit line.
