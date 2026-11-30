@@ -43,7 +43,7 @@ While you play:
 - If your answer is a near miss, the game asks **Did you mean …?** before marking it wrong. Click the gold name to fix the spelling, then press Check. Checking the same text again counts it as you typed it. Suggestions come from every country's names, so they never give away the answer. Common alternate names work too (Ivory Coast, Czech Republic, Burma, UK).
 - Countries with several capitals accept any of them, for example Sucre and La Paz for Bolivia.
 
-**Daily challenge.** The home page has ten outlines that are the same for everyone each day (chosen from the date, so no server is needed). Your result is saved, you can share it as a row of coloured squares, and playing on consecutive days builds a daily streak. Green is right, yellow is right with a hint, red is missed.
+**Daily challenge.** The home page has three daily sets of ten (outline, flag, and outline with flag), the same for everyone each day (chosen from the date, so no server is needed). Your result is saved, you can share it as a row of coloured squares, and playing on consecutive days builds a daily streak. Green is right, yellow is right with a hint, red is missed.
 
 **Streaks.** Your best run of correct answers and your best score for each set of settings are remembered, and the results page says when you beat one. These are saved in the browser only, so they are per device and are lost if site data is cleared. The settings you pick on the home page are still not saved.
 

@@ -26,10 +26,16 @@ export function seededRng(text) {
   };
 }
 
-export function createDailySession(countries, key) {
-  const s = createSession(countries, DAILY_SETTINGS, seededRng(`whereabouts:${key}`));
+// One daily set per kind of clue; each has its own places, result and share text.
+export const DAILY_MODES = [['outline', 'Outline'], ['flag', 'Flag'], ['both', 'Outline and flag']];
+export const modeLabel = (mode) => DAILY_MODES.find(([m]) => m === mode)?.[1] ?? 'Outline';
+
+export function createDailySession(countries, key, mode = 'outline') {
+  // Outline keeps its original seed, so the day's outline set did not change.
+  const seed = mode === 'outline' ? `whereabouts:${key}` : `whereabouts:${key}:${mode}`;
+  const s = createSession(countries, { ...DAILY_SETTINGS, clue: mode }, seededRng(seed));
   const deck = s.deck.slice(0, DAILY_LENGTH);
-  return { ...s, deck, daily: key, finished: deck.length === 0 };
+  return { ...s, deck, daily: key, dailyMode: mode, finished: deck.length === 0 };
 }
 
 // One square per question: green right, yellow right with a hint, red missed.
@@ -37,4 +43,4 @@ export const marksFor = (history) =>
   history.map((h) => (!h.allCorrect ? '🟥' : h.hinted ? '🟨' : '🟩')).join('');
 
 export const shareText = (key, entry, url = '') =>
-  `Whereabouts ${key}  ${entry.score}/${entry.max}\n${entry.marks}${url ? `\n${url}` : ''}`;
+  `Whereabouts ${key}${entry.mode && entry.mode !== 'outline' ? ` (${modeLabel(entry.mode)})` : ''}  ${entry.score}/${entry.max}\n${entry.marks}${url ? `\n${url}` : ''}`;

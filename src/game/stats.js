@@ -46,12 +46,19 @@ export function recordGame(stats, s) {
   return { stats: out, news };
 }
 
+// A day holds one result per clue: { outline?, flag?, both? }. Older saves held a single outline result.
+export function dayEntries(stats, key) {
+  const d = stats.daily[key];
+  if (!d) return {};
+  return 'score' in d ? { outline: { ...d, mode: 'outline' } } : d;
+}
+
 export function recordDaily(stats, key, s) {
-  if (stats.daily[key]) return stats; // the first result of the day stands
-  return {
-    ...stats,
-    daily: { ...stats.daily, [key]: { score: s.score, max: s.maxScore, marks: marksFor(s.history) } },
-  };
+  const mode = s.dailyMode ?? 'outline';
+  const day = dayEntries(stats, key);
+  if (day[mode]) return stats; // the first result of the day stands
+  const entry = { mode, score: s.score, max: s.maxScore, marks: marksFor(s.history) };
+  return { ...stats, daily: { ...stats.daily, [key]: { ...day, [mode]: entry } } };
 }
 
 export function shiftDay(key, days) {
@@ -60,10 +67,11 @@ export function shiftDay(key, days) {
   return d.toISOString().slice(0, 10);
 }
 
-// Days in a row with a daily result. Today not played yet does not break a streak that is still alive.
+// Days in a row with any daily result. Today not played yet does not break a streak that is still alive.
 export function dailyStreak(stats, today) {
-  let day = stats.daily[today] ? today : shiftDay(today, -1);
+  const played = (k) => Object.keys(dayEntries(stats, k)).length > 0;
+  let day = played(today) ? today : shiftDay(today, -1);
   let n = 0;
-  while (stats.daily[day]) { n++; day = shiftDay(day, -1); }
+  while (played(day)) { n++; day = shiftDay(day, -1); }
   return n;
 }

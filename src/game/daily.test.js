@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import countries from '../data/countries.json';
 import { createDailySession, seededRng, dateKey, marksFor, shareText, DAILY_LENGTH } from './daily.js';
-import { emptyStats, recordGame, recordDaily, dailyStreak, shiftDay, settingsKey } from './stats.js';
+import { emptyStats, recordGame, recordDaily, dailyStreak, dayEntries, shiftDay, settingsKey } from './stats.js';
 import { createSession, submit, skip, next, currentCountry } from './session.js';
 
 describe('daily challenge', () => {
@@ -10,6 +10,19 @@ describe('daily challenge', () => {
     expect(ids('2026-11-30')).toHaveLength(DAILY_LENGTH);
     expect(ids('2026-11-30')).toEqual(ids('2026-11-30'));
     expect(ids('2026-12-01')).not.toEqual(ids('2026-11-30'));
+  });
+  it('has separate sets for each clue, each with the right settings', () => {
+    const f = createDailySession(countries, '2026-11-30', 'flag');
+    const b = createDailySession(countries, '2026-11-30', 'both');
+    const o = createDailySession(countries, '2026-11-30', 'outline');
+    expect(f.settings.clue).toBe('flag');
+    expect(b.settings.clue).toBe('both');
+    expect(f.dailyMode).toBe('flag');
+    expect(f.deck).toHaveLength(DAILY_LENGTH);
+    expect(b.deck.every((c) => c.outline && c.flag)).toBe(true);
+    const ids = (s) => s.deck.map((c) => c.iso3);
+    expect(ids(f)).not.toEqual(ids(o));
+    expect(ids(createDailySession(countries, '2026-11-30', 'flag'))).toEqual(ids(f));
   });
   it('only uses countries with an outline', () => {
     const d = createDailySession(countries, '2026-11-30');
@@ -24,6 +37,8 @@ describe('daily challenge', () => {
     expect(dateKey(new Date(2026, 10, 3))).toBe('2026-11-03');
     expect(shareText('2026-11-30', { score: 8, max: 10, marks: '🟩🟥' }, 'https://x.app'))
       .toBe('Whereabouts 2026-11-30  8/10\n🟩🟥\nhttps://x.app');
+    expect(shareText('2026-11-30', { mode: 'flag', score: 8, max: 10, marks: '🟩' }))
+      .toBe('Whereabouts 2026-11-30 (Flag)  8/10\n🟩');
   });
 });
 
@@ -47,7 +62,9 @@ describe('answer history and streaks', () => {
     st = recordDaily(st, '2026-11-28', fake(5));
     st = recordDaily(st, '2026-11-29', fake(6));
     st = recordDaily(st, '2026-11-29', fake(9)); // second try is ignored
-    expect(st.daily['2026-11-29'].score).toBe(6);
+    expect(dayEntries(st, '2026-11-29').outline.score).toBe(6);
+    st = recordDaily(st, '2026-11-29', { ...fake(4), dailyMode: 'flag' }); // another clue is its own result
+    expect(dayEntries(st, '2026-11-29').flag.score).toBe(4);
     expect(dailyStreak(st, '2026-11-30')).toBe(2); // today not played yet, still alive
     st = recordDaily(st, '2026-11-30', fake(7));
     expect(dailyStreak(st, '2026-11-30')).toBe(3);

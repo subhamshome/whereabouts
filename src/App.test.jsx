@@ -305,7 +305,7 @@ describe('daily challenge and streaks', () => {
   it('plays today\'s ten, saves the result and shows it on the home page', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: /Play today/ }));
+    await user.click(screen.getByRole('button', { name: /Play today.s Outline challenge/ }));
     for (let i = 0; i < 10; i++) {
       await user.click(screen.getByRole('button', { name: 'Skip' }));
       await user.click(screen.getByRole('button', { name: i === 9 ? 'See results' : 'Next' }));
@@ -315,7 +315,24 @@ describe('daily challenge and streaks', () => {
     expect(screen.queryByRole('button', { name: 'Play again' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Home' }));
     expect(screen.getByText(/Come back tomorrow/)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Play today/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Outline challenge/ })).toBeNull();
+    expect(screen.getByRole('button', { name: /Flag challenge/ })).toBeTruthy(); // the others are still open
     expect(JSON.parse(localStorage.getItem('whereabouts:stats:v1')).daily).toBeTruthy();
+  });
+
+  it('has its own flag daily with flags on screen', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Play today.s Flag challenge/ }));
+    expect(screen.getByAltText('Flag to identify')).toBeTruthy();
+    expect(document.querySelector('.outline-land')).toBeNull();
+  });
+
+  it('has an outline and flag daily showing both', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Play today.s Outline and flag challenge/ }));
+    expect(document.querySelector('.outline-land')).toBeTruthy();
+    expect(screen.getByAltText('Flag to identify')).toBeTruthy();
   });
 });

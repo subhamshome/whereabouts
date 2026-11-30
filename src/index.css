@@ -155,6 +155,13 @@ button, input { font: inherit; color: inherit; }
   background: color-mix(in srgb, var(--gold) 18%, var(--sea)); border: 1px solid var(--gold); color: var(--gold); font-weight: 600; }
 .share-note { white-space: pre-wrap; align-self: center; margin: 0; }
 
+.daily-modes { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.daily-modes li { display: grid; grid-template-columns: 9.5rem 1fr auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--sea-line); }
+.dm-name { font-weight: 600; }
+.dm-result { min-width: 0; }
+.primary.small { padding: 6px 22px; }
+.daily-modes li > .share-note { grid-column: 1 / -1; }
+
 /* phones and touch screens */
 @media (pointer: coarse) {
   .primary, .quiet, .option, .chip, .segment { min-height: 46px; }
@@ -173,6 +180,10 @@ button, input { font: inherit; color: inherit; }
     background: var(--sea-deep); border-top: 1px solid var(--sea); }
   .start-row .primary { flex: 0 0 auto; }
   .daily { padding: 4px 16px 16px; }
+  .daily-modes li { grid-template-columns: 1fr auto; }
+  .dm-name { grid-column: 1 / -1; }
+  .dm-result { grid-column: 1; }
+  .daily-modes li > button { grid-column: 2; justify-self: end; }
   .bar { gap: 6px 16px; font-size: 0.95rem; }
   /* Short picture so the answer box stays in view above the on-screen keyboard. */
   .stage { max-height: 36vh; max-height: 36svh; }

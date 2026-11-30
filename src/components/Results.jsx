@@ -1,6 +1,6 @@
 import countries from '../data/countries.json';
 import { dateKey, marksFor } from '../game/daily.js';
-import { dailyStreak } from '../game/stats.js';
+import { dailyStreak, dayEntries } from '../game/stats.js';
 import ShareButton from './ShareButton.jsx';
 
 export default function Results({ session: s, stats, news, onReview, onAgain, onSettings }) {
@@ -8,7 +8,7 @@ export default function Results({ session: s, stats, news, onReview, onAgain, on
   const answered = s.maxScore > 0;
   const pct = answered ? Math.round((s.score / s.maxScore) * 100) : 0;
   const isDaily = !!s.daily && s.history.length === s.deck.length;
-  const entry = isDaily ? stats.daily[s.daily] : null;
+  const entry = isDaily ? dayEntries(stats, s.daily)[s.dailyMode] : null;
 
   return (
     <main className="results">

@@ -45,7 +45,7 @@ export default function App() {
   };
 
   const start = () => update(createSession(countries, settings));
-  const startDaily = () => update(createDailySession(countries, dateKey()));
+  const startDaily = (mode) => update(createDailySession(countries, dateKey(), mode));
 
   let screen;
   if (!session) {

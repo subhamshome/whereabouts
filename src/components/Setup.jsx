@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import countries from '../data/countries.json';
 import { playable } from '../game/deck.js';
-import { DAILY_LENGTH, dateKey } from '../game/daily.js';
-import { dailyStreak } from '../game/stats.js';
+import { DAILY_MODES, dateKey } from '../game/daily.js';
+import { dailyStreak, dayEntries } from '../game/stats.js';
 import ShareButton from './ShareButton.jsx';
 
 const CATEGORY_LABELS = [
@@ -36,24 +36,34 @@ function Choice({ legend, value, options, onChange }) {
 
 function DailyCard({ stats, onDaily }) {
   const today = dateKey();
-  const entry = stats.daily[today];
+  const done = dayEntries(stats, today);
   const streak = dailyStreak(stats, today);
   return (
     <section className="daily" aria-labelledby="daily-h">
       <h2 id="daily-h">Daily challenge</h2>
-      {entry ? (
-        <>
-          <p className="daily-line">Today: <strong>{entry.score} of {entry.max}</strong> <span className="marks">{entry.marks}</span></p>
-          <p className="note">Come back tomorrow for a new set.{streak > 1 ? ` Daily streak: ${streak} days.` : ''}</p>
-          <div className="actions"><ShareButton day={today} entry={entry} className="quiet" /></div>
-        </>
-      ) : (
-        <>
-          <p className="daily-line">Ten outlines, the same for everyone today. Name each country.</p>
-          <p className="note">{streak > 0 ? `Daily streak: ${streak} ${streak === 1 ? 'day' : 'days'}. Play today to keep it.` : 'Play every day to build a streak.'}</p>
-          <div className="actions"><button type="button" className="primary" onClick={onDaily}>Play today’s {DAILY_LENGTH}</button></div>
-        </>
-      )}
+      <p className="daily-line">Ten countries a day, the same for everyone. Pick what you see.</p>
+      <ul className="daily-modes">
+        {DAILY_MODES.map(([mode, label]) => {
+          const entry = done[mode];
+          return (
+            <li key={mode}>
+              <span className="dm-name">{label}</span>
+              {entry ? (
+                <>
+                  <span className="dm-result"><strong>{entry.score} of {entry.max}</strong> <span className="marks">{entry.marks}</span></span>
+                  <ShareButton day={today} entry={entry} className="quiet small" />
+                </>
+              ) : (
+                <button type="button" className="primary small" onClick={() => onDaily(mode)}
+                  aria-label={`Play today’s ${label} challenge`}>Play</button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="note">{streak > 0
+        ? `Daily streak: ${streak} ${streak === 1 ? 'day' : 'days'}.${Object.keys(done).length ? ' Come back tomorrow for new sets.' : ' Play today to keep it.'}`
+        : 'Play any daily to start a streak.'}</p>
     </section>
   );
 }
