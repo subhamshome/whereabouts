@@ -76,7 +76,7 @@ export default function Results({ session: s, stats, news, onReview, onAgain, on
   const missed = s.missed.map((id) => countries.find((c) => c.iso3 === id));
   const answered = s.maxScore > 0;
   const pct = answered ? Math.round((s.score / s.maxScore) * 100) : 0;
-  const isDaily = !!s.daily && s.history.length === s.deck.length;
+  const isDaily = !!s.daily;
   const entry = isDaily ? dayEntries(stats, s.daily)[s.dailyMode] : null;
 
   return (
@@ -87,7 +87,7 @@ export default function Results({ session: s, stats, news, onReview, onAgain, on
       </p>
 
       {isDaily && (
-        <p className="daily-line"><span className="marks">{marksFor(s.history)}</span></p>
+        <p className="daily-line"><span className="marks">{marksFor(s.history, s.deck.length)}</span></p>
       )}
       {isDaily && <p className="note">Daily streak: {dailyStreak(stats, dateKey())} {dailyStreak(stats, dateKey()) === 1 ? 'day' : 'days'}.</p>}
       {news?.streak && <p className="badge">New best streak: {s.bestStreak} in a row</p>}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import countries from './data/countries.json';
 import { createSession, reviewMissed } from './game/session.js';
 import { createDailySession, dateKey } from './game/daily.js';
-import { loadStats, saveStats, recordGame, recordDaily } from './game/stats.js';
+import { loadStats, saveStats, recordGame, recordDaily, dayEntries } from './game/stats.js';
 import Setup from './components/Setup.jsx';
 import Play from './components/Play.jsx';
 import Results from './components/Results.jsx';
@@ -36,16 +36,24 @@ export default function App() {
     if (next?.finished && session && !session.finished) {
       const done = recordGame(stats, next);
       let st = done.stats;
-      if (next.daily && next.history.length === next.deck.length) st = recordDaily(st, next.daily, next);
+      if (next.daily) st = recordDaily(st, next.daily, next);
       saveStats(st);
       setStats(st);
       setNews(done.news);
+    } else if (next?.daily && !next.finished) {
+      // A daily counts as played the moment it starts, and progress is kept as you answer.
+      const st = recordDaily(stats, next.daily, next);
+      if (st !== stats) { saveStats(st); setStats(st); }
     }
     setSession(next);
   };
 
   const start = () => update(createSession(countries, settings));
-  const startDaily = (mode) => update(createDailySession(countries, dateKey(), mode));
+  const startDaily = (mode) => {
+    const key = dateKey();
+    if (dayEntries(stats, key)[mode]) return; // already played (or started) today
+    update(createDailySession(countries, key, mode));
+  };
 
   let screen;
   if (!session) {

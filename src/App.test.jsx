@@ -320,6 +320,19 @@ describe('daily challenge and streaks', () => {
     expect(JSON.parse(localStorage.getItem('whereabouts:stats:v1')).daily).toBeTruthy();
   });
 
+  it('counts a daily as played once started, even if you quit or refresh', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+    await user.click(screen.getByRole('button', { name: /Play today.s Outline challenge/ }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    unmount(); // like a refresh mid-game
+    render(<App />);
+    expect(screen.queryByRole('button', { name: /Outline challenge/ })).toBeNull();
+    expect(screen.getByText(/unfinished/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Flag challenge/ })).toBeTruthy();
+  });
+
   it('has its own flag daily with flags on screen', async () => {
     const user = userEvent.setup();
     render(<App />);

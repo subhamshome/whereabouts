@@ -63,11 +63,17 @@ export function dayEntries(stats, key) {
   return 'score' in d ? { outline: { ...d, mode: 'outline' } } : d;
 }
 
+// Saved when a daily starts and after every answer, so quitting or refreshing counts as played:
+// the day's set cannot be replayed with the answers already seen. A finished result is never replaced.
 export function recordDaily(stats, key, s) {
   const mode = s.dailyMode ?? 'outline';
   const day = dayEntries(stats, key);
-  if (day[mode]) return stats; // the first result of the day stands
-  const entry = { mode, score: s.score, max: s.maxScore, marks: marksFor(s.history), ms: totalMs(s.history) };
+  if (day[mode] && !day[mode].partial) return stats; // the first complete result of the day stands
+  const partial = s.history.length < s.deck.length;
+  const entry = {
+    mode, score: s.score, max: partial ? s.deck.length : s.maxScore,
+    marks: marksFor(s.history, s.deck.length), ms: totalMs(s.history), ...(partial && { partial: true }),
+  };
   return { ...stats, daily: { ...stats.daily, [key]: { ...day, [mode]: entry } } };
 }
 

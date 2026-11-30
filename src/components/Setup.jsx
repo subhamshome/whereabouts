@@ -42,7 +42,7 @@ function DailyCard({ stats, onDaily }) {
   return (
     <section className="daily" aria-labelledby="daily-h">
       <h2 id="daily-h">Daily challenge</h2>
-      <p className="daily-line">Ten countries a day, the same for everyone. Pick what you see.</p>
+      <p className="daily-line">Ten countries a day, the same for everyone. New sets at 00:00 UTC. Pick what you see.</p>
       <ul className="daily-modes">
         {DAILY_MODES.map(([mode, label]) => {
           const entry = done[mode];
@@ -51,7 +51,7 @@ function DailyCard({ stats, onDaily }) {
               <span className="dm-name">{label}</span>
               {entry ? (
                 <>
-                  <span className="dm-result"><strong>{entry.score} of {entry.max}</strong>{entry.ms ? ` in ${fmtClock(entry.ms)}` : ''} <span className="marks">{entry.marks}</span></span>
+                  <span className="dm-result"><strong>{entry.score} of {entry.max}</strong>{entry.ms ? ` in ${fmtClock(entry.ms)}` : ''} <span className="marks">{entry.marks}</span>{entry.partial && <em className="note"> (unfinished)</em>}</span>
                   <ShareButton day={today} entry={entry} className="quiet small" />
                 </>
               ) : (

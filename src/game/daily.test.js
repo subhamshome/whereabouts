@@ -34,7 +34,7 @@ describe('daily challenge', () => {
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
   it('formats the date and the share text', () => {
-    expect(dateKey(new Date(2026, 10, 3))).toBe('2026-11-03');
+    expect(dateKey(new Date(Date.UTC(2026, 10, 3, 23, 30)))).toBe('2026-11-03');
     expect(shareText('2026-11-30', { score: 8, max: 10, marks: '🟩🟥' }, 'https://x.app'))
       .toBe('Whereabouts 2026-11-30  8/10\n🟩🟥\nhttps://x.app');
     expect(shareText('2026-11-30', { mode: 'flag', score: 8, max: 10, marks: '🟩' }))
@@ -66,7 +66,7 @@ describe('answer history and streaks', () => {
   });
   it('keeps the first daily result and counts days in a row', () => {
     let st = emptyStats();
-    const fake = (score) => ({ score, maxScore: 10, history: [{ allCorrect: true, hinted: false }] });
+    const fake = (score) => ({ score, maxScore: 10, deck: [1], history: [{ allCorrect: true, hinted: false }] });
     st = recordDaily(st, '2026-11-28', fake(5));
     st = recordDaily(st, '2026-11-29', fake(6));
     st = recordDaily(st, '2026-11-29', fake(9)); // second try is ignored
@@ -96,5 +96,18 @@ describe('answer history and streaks', () => {
   it('marks a review session', () => {
     const s = createSession(countries, { clue: 'outline', guess: 'country', input: 'type', regions: ['Europe'], categories: ['country'] });
     expect(s.history).toEqual([]);
+  });
+});
+
+describe('daily is recorded when it starts', () => {
+  it('counts a started daily as played and keeps progress, then replaces it with the full result', () => {
+    const s = createDailySession(countries, '2026-11-30', 'outline');
+    let st = recordDaily(emptyStats(), '2026-11-30', s);
+    expect(dayEntries(st, '2026-11-30').outline).toMatchObject({ partial: true, score: 0, max: 10, marks: '⬛'.repeat(10) });
+    const done = { ...s, history: s.deck.map(() => ({ allCorrect: true, ms: 1000 })), score: 10, maxScore: 10, finished: true };
+    st = recordDaily(st, '2026-11-30', done);
+    expect(dayEntries(st, '2026-11-30').outline.partial).toBeUndefined();
+    expect(dayEntries(st, '2026-11-30').outline.score).toBe(10);
+    expect(recordDaily(st, '2026-11-30', s)).toBe(st); // a finished day is never overwritten
   });
 });

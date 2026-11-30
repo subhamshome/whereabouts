@@ -7,11 +7,9 @@ export const DAILY_SETTINGS = {
   clue: 'outline', guess: 'country', input: 'type', regions: [], categories: ['country'],
 };
 
-// The player's local calendar day, e.g. "2026-11-30".
-export function dateKey(d = new Date()) {
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
+// The UTC calendar day, e.g. "2026-11-30". Everyone gets the same set at the same moment,
+// wherever they are; the new set arrives at 00:00 UTC.
+export const dateKey = (d = new Date()) => d.toISOString().slice(0, 10);
 
 // Small seeded random generator: the same text always gives the same sequence.
 export function seededRng(text) {
@@ -40,8 +38,8 @@ export function createDailySession(countries, key, mode = 'outline') {
 }
 
 // One square per question: green right, yellow right with a hint, red missed.
-export const marksFor = (history) =>
-  history.map((h) => (!h.allCorrect ? '🟥' : h.hinted ? '🟨' : '🟩')).join('');
+export const marksFor = (history, total = history.length) =>
+  history.map((h) => (!h.allCorrect ? '🟥' : h.hinted ? '🟨' : '🟩')).join('') + '⬛'.repeat(Math.max(0, total - history.length));
 
 export const shareText = (key, entry, url = '') =>
   `Whereabouts ${key}${entry.mode && entry.mode !== 'outline' ? ` (${modeLabel(entry.mode)})` : ''}  ${entry.score}/${entry.max}${entry.ms ? ` in ${fmtClock(entry.ms)}` : ''}\n${entry.marks}${url ? `\n${url}` : ''}`;
