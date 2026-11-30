@@ -40,7 +40,7 @@ export default function Setup({ settings, onChange, onStart }) {
 
   return (
     <main className="setup">
-      <h1>Landfall</h1>
+      <h1>Whereabouts</h1>
       <p className="lede">Name the country or its capital from a shape or a flag.</p>
 
       <Choice legend="You see" value={settings.clue} onChange={(clue) => set({ clue })}

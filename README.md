@@ -1,4 +1,4 @@
-# Landfall
+# Whereabouts
 
 A geography practice game. You see a country's outline, its flag, or both, and name the country, its capital, or both. It covers 250 places: countries, disputed or partly recognised places, and territories.
 
