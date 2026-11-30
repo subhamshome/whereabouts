@@ -79,7 +79,7 @@ data-build/     Python script that builds countries.json and the flags
 ```
 
 - Each outline is drawn with its own projection (a conic projection fitted to the country, or a polar view near the poles), so shapes keep their true proportions.
-- Outlines come from Eurostat GISCO first, then geoBoundaries, then Natural Earth. The first source that passes sanity checks is used, and `countries.json` records which one in `outlineSource`.
+- Outlines come from Eurostat GISCO first, then geoBoundaries, then Natural Earth. The first source that passes sanity checks is used, and `countries.json` records which one in `outlineSource`. Places under a degree wide (Singapore, Gibraltar, Nauru and so on) try geoBoundaries first, because GISCO is too coarse for them.
 
 ## Rebuilding the data
 

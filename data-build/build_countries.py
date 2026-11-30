@@ -108,6 +108,7 @@ def decimals_for(size_deg):
     (under 1 km) needs 7."""
     return max(3, math.ceil(-math.log10(max(size_deg, 1e-6) / 2000)))
 
+TINY_DEG = 1.0           # places narrower than this prefer the more detailed geoBoundaries outline
 MIN_PART_SHARE = 0.0005  # drop islets smaller than this share of the country...
 MIN_PART_AREA = 1e-5     # ...and smaller than this (sq. degrees), so atolls survive
 
@@ -153,9 +154,32 @@ def rdp(pts, tol):
             stack += [(a, far), (far, b)]
     return [p for p, k in zip(pts, keep) if k]
 
+def drop_spikes(ring, ratio=0.02):
+    """Remove zero-width spikes (the outline runs out to a point and straight back),
+    which show up as hairlines in detailed sources. A vertex goes when its two
+    neighbours are much closer to each other than to it."""
+    pts = ring[:-1]
+    changed = True
+    while changed and len(pts) > 3:
+        changed = False
+        out = []
+        n = len(pts)
+        for i, b in enumerate(pts):
+            a, c = pts[i - 1], pts[(i + 1) % n]
+            ab = math.hypot(b[0] - a[0], b[1] - a[1])
+            bc = math.hypot(c[0] - b[0], c[1] - b[1])
+            ac = math.hypot(c[0] - a[0], c[1] - a[1])
+            if min(ab, bc) > 0 and ac < ratio * max(ab, bc) and len(pts) - len(out) > 3 and out:
+                changed = True
+                continue
+            out.append(b)
+        pts = out
+    return pts + [pts[0]]
+
 def simplify_ring(ring, tol):
     """Simplify, but keep the original if the result is degenerate: thin atolls can
     fold over themselves, which d3 then reads as 'the whole globe'."""
+    ring = drop_spikes(ring) if len(ring) > 8 else ring
     out = rdp(ring, tol)
     before, after = signed_area(ring), signed_area(out)
     if len(out) < 4 or before * after <= 0 or abs(after - before) > 0.2 * abs(before):
@@ -259,10 +283,20 @@ for c in sorted(meta, key=lambda x: x["name"]["common"]):
         candidates.append(("Eurostat GISCO", gisco[iso3], None))
     if iso3 in gb:
         candidates.append(("geoBoundaries", gb[iso3][0], gb[iso3][1]))
+    # GISCO is a 1:1 million product: a few dozen points for a place under a degree wide, so
+    # Gibraltar, Nauru or Singapore come out as blobs. For those, geoBoundaries is far more
+    # detailed, and GISCO (not Natural Earth, which is cruder still) is the area check.
+    tiny = iso3 in gisco and iso3 in gb and span([pt for p in polys_of(gisco[iso3]) for pt in p[0]]) < TINY_DEG
+    if tiny:
+        candidates.reverse()
     for name, cand, info in candidates:
         why = None
         if crosses_dateline(cand):
             why = "crosses the date line"
+        elif tiny and name == "geoBoundaries":
+            ratio = planar_area(cand) / max(planar_area(gisco[iso3]), 1e-12)
+            if not 0.75 < ratio < 1.5:  # a bit stricter: the US Virgin Islands file lacks St Thomas and St John
+                why = f"area differs from GISCO (x{ratio:.2f})"
         elif ne_geom is not None:
             ratio = planar_area(cand) / max(planar_area(ne_geom), 1e-12)
             if not 0.6 < ratio < 1.7:
