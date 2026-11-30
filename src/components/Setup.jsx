@@ -1,0 +1,84 @@
+import { useMemo } from 'react';
+import countries from '../data/countries.json';
+import { playable } from '../game/deck.js';
+
+const CATEGORY_LABELS = [
+  ['country', 'Countries'],
+  ['disputed', 'Disputed or partly recognised'],
+  ['territory', 'Territories and regions'],
+];
+const categoryCount = (c) => countries.filter((x) => x.category === c).length;
+
+const REGIONS = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Antarctic'];
+
+function Choice({ legend, value, options, onChange }) {
+  return (
+    <fieldset className="choice">
+      <legend>{legend}</legend>
+      <div className="segments">
+        {options.map(([v, label]) => (
+          <label key={v} className={value === v ? 'segment on' : 'segment'}>
+            <input type="radio" name={legend} checked={value === v} onChange={() => onChange(v)} />
+            {label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+export default function Setup({ settings, onChange, onStart }) {
+  const set = (patch) => onChange({ ...settings, ...patch });
+  const ready = useMemo(() => countries.filter((c) => playable(c, settings)).length, [settings]);
+  // No region picked means the whole world, so "World" is on exactly when the list is empty.
+  const toggleRegion = (r) =>
+    set({ regions: settings.regions.includes(r) ? settings.regions.filter((x) => x !== r) : [...settings.regions, r] });
+
+  return (
+    <main className="setup">
+      <h1>Landfall</h1>
+      <p className="lede">Name the country or its capital from a shape or a flag.</p>
+
+      <Choice legend="You see" value={settings.clue} onChange={(clue) => set({ clue })}
+        options={[['outline', 'Outline'], ['flag', 'Flag'], ['both', 'Both']]} />
+      <Choice legend="You name" value={settings.guess} onChange={(guess) => set({ guess })}
+        options={[['country', 'Country'], ['capital', 'Capital'], ['both', 'Both']]} />
+      <Choice legend="You answer by" value={settings.input} onChange={(input) => set({ input })}
+        options={[['type', 'Typing'], ['choice', 'Choosing']]} />
+
+      <fieldset className="choice">
+        <legend>Where</legend>
+        <div className="chips">
+          <button type="button" aria-pressed={settings.regions.length === 0}
+            className={settings.regions.length === 0 ? 'chip on' : 'chip'} onClick={() => set({ regions: [] })}>
+            World
+          </button>
+          <span className="chip-sep" aria-hidden="true">|</span>
+          {REGIONS.map((r) => (
+            <button type="button" key={r} aria-pressed={settings.regions.includes(r)}
+              className={settings.regions.includes(r) ? 'chip on' : 'chip'} onClick={() => toggleRegion(r)}>
+              {r}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="choice">
+        <legend>Include</legend>
+        {CATEGORY_LABELS.map(([c, label]) => (
+          <label key={c} className="check">
+            <input type="checkbox" checked={settings.categories.includes(c)}
+              onChange={(e) => set({ categories: e.target.checked
+                ? [...settings.categories, c] : settings.categories.filter((x) => x !== c) })} />
+            {label} <span className="note">({categoryCount(c)})</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <div className="start-row">
+        <button className="primary" disabled={ready === 0} onClick={onStart}>Start</button>
+        <span className="count">{ready === 0 ? 'Nothing matches these settings.' : `${ready} places ready`}</span>
+      </div>
+    </main>
+  );
+}

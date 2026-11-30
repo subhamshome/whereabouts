@@ -1,0 +1,251 @@
+COUNTRY | CAPITALS SHOWN (any accepted) | EXTRA ACCEPTED CAPITALS | EXTRA ACCEPTED COUNTRY NAMES
+Afghanistan | Kabul |  | Afġānistān, Islamic Republic of Afghanistan
+Albania | Tirana |  | Republic of Albania, Shqipnia, Shqipëri, Shqipëria
+Algeria | Algiers |  | Algérie, Dzayer, People's Democratic Republic of Algeria
+American Samoa | Pago Pago |  | Amelika Sāmoa, Amerika Sāmoa, Sāmoa Amelika
+Andorra | Andorra la Vella |  | Principality of Andorra, Principat d'Andorra
+Angola | Luanda |  | Republic of Angola, República de Angola, ʁɛpublika de an'ɡɔla
+Anguilla | The Valley |  | 
+Antarctica |  |  | 
+Antigua and Barbuda | Saint John's |  | 
+Argentina | Buenos Aires |  | Argentine Republic, República Argentina
+Armenia | Yerevan |  | Hayastan, Republic of Armenia, Հայաստանի Հանրապետություն
+Aruba | Oranjestad |  | 
+Australia | Canberra |  | Commonwealth of Australia
+Austria | Vienna |  | Oesterreich, Osterreich, Republic of Austria
+Azerbaijan | Baku |  | Azərbaycan Respublikası, Republic of Azerbaijan
+Bahamas | Nassau |  | Commonwealth of the Bahamas
+Bahrain | Manama |  | Kingdom of Bahrain, Mamlakat al-Baḥrayn
+Bangladesh | Dhaka |  | Gônôprôjatôntri Bangladesh, People's Republic of Bangladesh
+Barbados | Bridgetown |  | 
+Belarus | Minsk |  | Bielaruś, Republic of Belarus, Белоруссия, Республика Белоруссия
+Belgium | Brussels |  | Belgie, Belgien, Belgique, België, Kingdom of Belgium, Koninkrijk België, Königreich Belgien, Royaume de Belgique
+Belize | Belmopan |  | 
+Benin | Porto-Novo / Cotonou |  | Republic of Benin, République du Bénin
+Bermuda | Hamilton |  | Somers Isles, The Bermudas, The Islands of Bermuda
+Bhutan | Thimphu |  | Kingdom of Bhutan
+Bolivia | Sucre / La Paz |  | Bolivia, Plurinational State of, Buliwya, Buliwya Mamallaqta, Estado Plurinacional de Bolivia, Plurinational State of Bolivia, Tetã Volívia, Wuliwya, Wuliwya Suyu
+Bosnia and Herzegovina | Sarajevo |  | Bosnia-Herzegovina, Босна и Херцеговина
+Botswana | Gaborone |  | Lefatshe la Botswana, Republic of Botswana
+Bouvet Island |  |  | Bouvet-øya, Bouvetøya
+Brazil | Brasília |  | Brasil, Federative Republic of Brazil, República Federativa do Brasil
+British Indian Ocean Territory | Diego Garcia |  | 
+British Virgin Islands | Road Town |  | Virgin Islands, Virgin Islands, British
+Brunei | Bandar Seri Begawan |  | Brunei Darussalam, Nation of Brunei, Nation of Brunei, Abode of Peace, the Abode of Peace
+Bulgaria | Sofia |  | Republic of Bulgaria, Република България
+Burkina Faso | Ouagadougou |  | 
+Burundi | Gitega / Bujumbura |  | Republic of Burundi, Republika y'Uburundi, République du Burundi
+Cambodia | Phnom Penh |  | Kingdom of Cambodia
+Cameroon | Yaoundé |  | Republic of Cameroon, République du Cameroun
+Canada | Ottawa |  | 
+Cape Verde | Praia |  | Republic of Cabo Verde, República de Cabo Verde
+Caribbean Netherlands | Kralendijk / Oranjestad / The Bottom |  | BES islands, Bonaire Sint Eustatius and Saba, Bonaire, Sint Eustatius and Saba
+Cayman Islands | George Town |  | 
+Central African Republic | Bangui |  | République centrafricaine
+Chad | N'Djamena | Ndjamena | Republic of Chad, République du Tchad, Tchad
+Chile | Santiago / Valparaíso |  | Republic of Chile, República de Chile
+China | Beijing |  | People's Republic of China, Zhongguo, Zhonghua, Zhōngguó, Zhōnghuá Rénmín Gònghéguó, 中华人民共和国
+Christmas Island | Flying Fish Cove |  | Territory of Christmas Island
+Cocos (Keeling) Islands | West Island |  | Cocos Islands, Keeling Islands, Territory of the Cocos (Keeling) Islands
+Colombia | Bogotá |  | Republic of Colombia, República de Colombia
+Comoros | Moroni |  | Udzima wa Komori, Union des Comores, Union of the Comoros, al-Ittiḥād al-Qumurī
+Congo | Brazzaville |  | Congo Brazzaville, Congo-Brazzaville, Republic of the Congo
+Cook Islands | Avarua |  | Kūki 'Āirani
+Costa Rica | San José |  | Republic of Costa Rica, República de Costa Rica
+Croatia | Zagreb |  | Hrvatska, Republic of Croatia, Republika Hrvatska
+Cuba | Havana |  | Republic of Cuba, República de Cuba
+Curaçao | Willemstad |  | Country of Curaçao, Curacao, Kòrsou, Land Curaçao, Pais Kòrsou
+Cyprus | Nicosia |  | Kýpros, Kıbrıs, Kıbrıs Cumhuriyeti, Republic of Cyprus, Κυπριακή Δημοκρατία
+Czechia | Prague |  | Czech Republic, Česko, Česká republika
+DR Congo | Kinshasa |  | Congo Kinshasa, Congo, the Democratic Republic of the, Congo-Kinshasa, DRC, Democratic Republic of Congo, Democratic Republic of the Congo
+Denmark | Copenhagen |  | Danmark, Kingdom of Denmark, Kongeriget Danmark
+Djibouti | Djibouti |  | Gabuuti, Gabuutih Ummuuno, Jabuuti, Jamhuuriyadda Jabuuti, Republic of Djibouti, République de Djibouti
+Dominica | Roseau |  | Commonwealth of Dominica, Dominique, Wai‘tu kubuli
+Dominican Republic | Santo Domingo |  | 
+Ecuador | Quito |  | Republic of Ecuador, República del Ecuador
+Egypt | Cairo |  | Arab Republic of Egypt
+El Salvador | San Salvador |  | Republic of El Salvador, República de El Salvador
+Equatorial Guinea | Malabo / Ciudad de la Paz |  | Republic of Equatorial Guinea, República da Guiné Equatorial, República de Guinea Ecuatorial, République de Guinée équatoriale
+Eritrea | Asmara |  | Dawlat Iritriyá, Iritriyā, State of Eritrea, ʾErtrā, ሃገረ ኤርትራ
+Estonia | Tallinn |  | Eesti, Eesti Vabariik, Republic of Estonia
+Eswatini | Mbabane / Lobamba |  | Kingdom of Eswatini, Ngwane, Swatini, Swaziland, Umbuso weSwatini, weSwatini
+Ethiopia | Addis Ababa |  | Federal Democratic Republic of Ethiopia, ʾĪtyōṗṗyā, የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ
+Falkland Islands | Stanley |  | Falkland Islands (Malvinas), Islas Malvinas
+Faroe Islands | Tórshavn |  | Faeroe Islands, Færøerne, Føroyar
+Fiji | Suva |  | Fijī Gaṇarājya, Matanitu ko Viti, Republic of Fiji, Viti
+Finland | Helsinki |  | Republic of Finland, Republiken Finland, Suomen tasavalta, Suomi
+France | Paris |  | French Republic, République française
+French Guiana | Cayenne |  | Guiana, Guyane
+French Polynesia | Papeetē |  | Polynésie française, Pōrīnetia Farāni
+French Southern and Antarctic Lands | Port-aux-Français |  | French Southern Territories, Territory of the French Southern and Antarctic Lands
+Gabon | Libreville |  | Gabonese Republic, République Gabonaise
+Gambia | Banjul |  | Republic of the Gambia
+Georgia | Tbilisi |  | Sakartvelo
+Germany | Berlin |  | Bundesrepublik Deutschland, Federal Republic of Germany
+Ghana | Accra |  | Republic of Ghana
+Gibraltar | Gibraltar |  | 
+Greece | Athens |  | Elláda, Hellenic Republic, Ελληνική Δημοκρατία
+Greenland | Nuuk |  | Grønland
+Grenada | St. George's |  | 
+Guadeloupe | Basse-Terre |  | Gwadloup
+Guam | Hagåtña | Agana | Guåhån
+Guatemala | Guatemala City | Guatemala | Republic of Guatemala
+Guernsey | St. Peter Port |  | Bailiwick of Guernsey, Bailliage de Guernesey
+Guinea | Conakry |  | Republic of Guinea, République de Guinée
+Guinea-Bissau | Bissau |  | Republic of Guinea-Bissau, República da Guiné-Bissau
+Guyana | Georgetown |  | Co-operative Republic of Guyana
+Haiti | Port-au-Prince |  | Repiblik Ayiti, Republic of Haiti, République d'Haïti
+Heard Island and McDonald Islands |  |  | 
+Honduras | Tegucigalpa |  | Republic of Honduras, República de Honduras
+Hong Kong | City of Victoria | Victoria, Hong Kong | Hong Kong Special Administrative Region of the People's Republic of China
+Hungary | Budapest |  | 
+Iceland | Reykjavik |  | Island, Lýðveldið Ísland, Republic of Iceland
+India | New Delhi | Delhi | Bharat Ganrajya, Bhārat, Republic of India, இந்தியா
+Indonesia | Jakarta |  | Republic of Indonesia, Republik Indonesia
+Iran | Tehran |  | Iran, Islamic Republic of, Islamic Republic of Iran, Jomhuri-ye Eslāmi-ye Irān
+Iraq | Baghdad |  | Jumhūriyyat al-‘Irāq, Republic of Iraq
+Ireland | Dublin |  | Poblacht na hÉireann, Republic of Ireland, Éire
+Isle of Man | Douglas |  | Ellan Vannin, Mann, Mannin
+Israel | Jerusalem |  | Medīnat Yisrā'el, State of Israel
+Italy | Rome |  | Italian Republic, Repubblica italiana
+Ivory Coast | Yamoussoukro / Abidjan |  | Cote d'Ivoire, Côte d'Ivoire, Republic of Côte d'Ivoire, République de Côte d'Ivoire
+Jamaica | Kingston |  | 
+Japan | Tokyo |  | Nihon, Nippon
+Jersey | Saint Helier |  | Bailiwick of Jersey, Bailliage de Jersey, Bailliage dé Jèrri
+Jordan | Amman |  | Hashemite Kingdom of Jordan, al-Mamlakah al-Urdunīyah al-Hāshimīyah
+Kazakhstan | Astana |  | Qazaqstan, Qazaqstan Respublïkası, Republic of Kazakhstan, Respublika Kazakhstan, Казахстан, Республика Казахстан, Қазақстан Республикасы
+Kenya | Nairobi |  | Jamhuri ya Kenya, Republic of Kenya
+Kiribati | South Tarawa |  | Independent and Sovereign Republic of Kiribati, Republic of Kiribati, Ribaberiki Kiribati
+Kosovo | Pristina |  | Republic of Kosovo, Република Косово
+Kuwait | Kuwait City | Kuwait | Dawlat al-Kuwait, State of Kuwait
+Kyrgyzstan | Bishkek |  | Kyrgyz Republic, Kyrgyz Respublikasy, Киргизия, Кыргыз Республикасы
+Laos | Vientiane |  | Lao, Lao People's Democratic Republic, Sathalanalat Paxathipatai Paxaxon Lao
+Latvia | Riga |  | Latvijas Republika, Republic of Latvia
+Lebanon | Beirut |  | Al-Jumhūrīyah Al-Libnānīyah, Lebanese Republic
+Lesotho | Maseru |  | Kingdom of Lesotho, Muso oa Lesotho
+Liberia | Monrovia |  | Republic of Liberia
+Libya | Tripoli |  | Dawlat Libya, State of Libya
+Liechtenstein | Vaduz |  | Fürstentum Liechtenstein, Principality of Liechtenstein
+Lithuania | Vilnius |  | Lietuvos Respublika, Republic of Lithuania
+Luxembourg | Luxembourg |  | Grand Duchy of Luxembourg, Grand-Duché de Luxembourg, Groussherzogtum Lëtzebuerg, Großherzogtum Luxemburg
+Macau |  |  | Macao, Macao Special Administrative Region of the People's Republic of China, Região Administrativa Especial de Macau da República Popular da China, 中華人民共和國澳門特別行政區
+Madagascar | Antananarivo |  | Repoblikan'i Madagasikara, Republic of Madagascar, République de Madagascar
+Malawi | Lilongwe |  | Republic of Malawi
+Malaysia | Kuala Lumpur / Putrajaya |  | 
+Maldives | Malé |  | Dhivehi Raajjeyge Jumhooriyya, Maldive Islands, Republic of the Maldives
+Mali | Bamako |  | Republic of Mali, République du Mali
+Malta | Valletta |  | Repubblika ta' Malta, Republic of Malta
+Marshall Islands | Majuro |  | Aolepān Aorōkin M̧ajeļ, Republic of the Marshall Islands
+Martinique | Fort-de-France |  | 
+Mauritania | Nouakchott |  | Islamic Republic of Mauritania, al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah
+Mauritius | Port Louis |  | Republic of Mauritius, République de Maurice
+Mayotte | Mamoudzou |  | Department of Mayotte, Département de Mayotte
+Mexico | Mexico City | Mexico | Estados Unidos Mexicanos, Mexicanos, United Mexican States
+Micronesia | Palikir |  | Federated States of Micronesia, Micronesia, Federated States of
+Moldova | Chișinău |  | Moldova, Republic of, Republic of Moldova, Republica Moldova
+Monaco | Monaco |  | Principality of Monaco, Principauté de Monaco
+Mongolia | Ulan Bator | Ulaanbaatar | 
+Montenegro | Podgorica / Cetinje |  | Crna Gora
+Montserrat | Plymouth |  | 
+Morocco | Rabat |  | Al-Mamlakah al-Maġribiyah, Kingdom of Morocco
+Mozambique | Maputo |  | Republic of Mozambique, República de Moçambique
+Myanmar | Naypyidaw | Nay Pyi Taw, Naypyitaw | Burma, Pyidaunzu Thanmăda Myăma Nainngandaw, Republic of the Union of Myanmar
+Namibia | Windhoek |  | Namibië, Republic of Namibia
+Nauru | Yaren |  | Naoero, Pleasant Island, Republic of Nauru, Ripublik Naoero
+Nepal | Kathmandu |  | Federal Democratic Republic of Nepal, Loktāntrik Ganatantra Nepāl
+Netherlands | Amsterdam / The Hague |  | Holland, Kingdom of the Netherlands, Nederland, The Netherlands
+New Caledonia | Nouméa |  | 
+New Zealand | Wellington |  | Aotearoa
+Nicaragua | Managua |  | Republic of Nicaragua, República de Nicaragua
+Niger | Niamey |  | Nijar, Republic of Niger
+Nigeria | Abuja |  | Federal Republic of Nigeria, Naíjíríà, Nijeriya
+Niue | Alofi |  | 
+Norfolk Island | Kingston |  | Teratri of Norf'k Ailen, Territory of Norfolk Island
+North Korea | Pyongyang |  | Chosŏn Minjujuŭi Inmin Konghwaguk, DPRK, Democratic People's Republic of Korea, Korea, Democratic People's Republic of, 북조선, 조선민주주의인민공화국
+North Macedonia | Skopje |  | Macedonia, Macedonia, The Former Yugoslav Republic of, Republic of North Macedonia, The former Yugoslav Republic of Macedonia, Република Северна Македонија
+Northern Mariana Islands | Saipan |  | Commonwealth of the Northern Mariana Islands, Sankattan Siha Na Islas Mariånas
+Norway | Oslo |  | Kingdom of Norway, Kongeriket Noreg, Kongeriket Norge, Noreg, Norge
+Oman | Muscat |  | Salṭanat ʻUmān, Sultanate of Oman
+Pakistan | Islamabad |  | Islamic Republic of Pakistan, Islāmī Jumhūriya'eh Pākistān, Pākistān
+Palau | Ngerulmud |  | Beluu er a Belau, Republic of Palau
+Palestine | Ramallah / East Jerusalem | Jerusalem | Dawlat Filasṭin, Palestine, State of, State of Palestine
+Panama | Panama City | Panama | Republic of Panama, República de Panamá
+Papua New Guinea | Port Moresby |  | Independen Stet bilong Papua Niugini, Independent State of Papua New Guinea
+Paraguay | Asunción |  | Republic of Paraguay, República del Paraguay, Tetã Paraguái
+Peru | Lima |  | Republic of Peru, República del Perú
+Philippines | Manila |  | Republic of the Philippines, Repúblika ng Pilipinas
+Pitcairn Islands | Adamstown |  | Pitcairn, Pitcairn Group of Islands, Pitcairn Henderson Ducie and Oeno Islands
+Poland | Warsaw |  | Republic of Poland, Rzeczpospolita Polska
+Portugal | Lisbon |  | Portuguesa, Portuguese Republic, República Portuguesa
+Puerto Rico | San Juan |  | Commonwealth of Puerto Rico, Estado Libre Asociado de Puerto Rico
+Qatar | Doha |  | Dawlat Qaṭar, State of Qatar
+Romania | Bucharest |  | România, Roumania, Rumania
+Russia | Moscow |  | Russian Federation, Российская Федерация
+Rwanda | Kigali |  | Republic of Rwanda, Repubulika y'u Rwanda, République du Rwanda
+Réunion | Saint-Denis |  | Reunion, Réunion Island
+Saint Barthélemy | Gustavia |  | Collectivity of Saint Barthélemy, Collectivité de Saint-Barthélemy, St. Barthelemy
+Saint Helena, Ascension and Tristan da Cunha | Jamestown |  | Saint Helena, St. Helena, Ascension and Tristan da Cunha
+Saint Kitts and Nevis | Basseterre |  | Federation of Saint Christopher and Nevis
+Saint Lucia | Castries |  | 
+Saint Martin | Marigot |  | Collectivity of Saint Martin, Collectivité de Saint-Martin, Saint Martin (French part)
+Saint Pierre and Miquelon | Saint-Pierre |  | Collectivité territoriale de Saint-Pierre-et-Miquelon
+Saint Vincent and the Grenadines | Kingstown |  | 
+Samoa | Apia |  | Independent State of Samoa, Malo Saʻoloto Tutoʻatasi o Sāmoa
+San Marino | City of San Marino |  | Most Serene Republic of San Marino, Repubblica di San Marino, Republic of San Marino
+Saudi Arabia | Riyadh |  | Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah, Kingdom of Saudi Arabia, Saudi
+Senegal | Dakar |  | Republic of Senegal, République du Sénégal
+Serbia | Belgrade |  | Republic of Serbia, Republika Srbija, Srbija, Република Србија, Србија
+Seychelles | Victoria |  | Repiblik Sesel, Republic of Seychelles, République des Seychelles
+Sierra Leone | Freetown |  | Republic of Sierra Leone
+Singapore | Singapore |  | Republic of Singapore, Republik Singapura, Singapura, 新加坡共和国
+Sint Maarten | Philipsburg |  | Sint Maarten (Dutch part)
+Slovakia | Bratislava |  | Slovak Republic, Slovenská republika
+Slovenia | Ljubljana |  | Republic of Slovenia, Republika Slovenija
+Solomon Islands | Honiara |  | 
+Somalia | Mogadishu |  | Federal Republic of Somalia, Jamhuuriyadda Federaalka Soomaaliya, Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya, aṣ-Ṣūmāl
+South Africa | Pretoria / Cape Town / Bloemfontein |  | RSA, Republic of South Africa, Suid-Afrika
+South Georgia | King Edward Point |  | South Georgia and the South Sandwich Islands
+South Korea | Seoul |  | Korea, Republic of, Republic of Korea, 남조선
+South Sudan | Juba |  | Republic of South Sudan
+Spain | Madrid |  | Kingdom of Spain, Reino de España
+Sri Lanka | Colombo / Sri Jayawardenepura Kotte | Kotte | Democratic Socialist Republic of Sri Lanka, ilaṅkai
+Sudan | Khartoum |  | Jumhūrīyat as-Sūdān, Republic of the Sudan
+Suriname | Paramaribo |  | Republic of Suriname, Republiek Suriname, Sarnam, Sranangron
+Svalbard and Jan Mayen | Longyearbyen |  | Svalbard and Jan Mayen Islands, Svalbard og Jan Mayen
+Sweden | Stockholm |  | Kingdom of Sweden, Konungariket Sverige
+Switzerland | Bern | Berne | Schweiz, Suisse, Svizra, Svizzera, Swiss Confederation
+Syria | Damascus |  | Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah, Syrian Arab Republic
+São Tomé and Príncipe | São Tomé |  | Democratic Republic of São Tomé and Príncipe, República Democrática de São Tomé e Príncipe, Sao Tome and Principe
+Taiwan | Taipei |  | Chinese Taipei, Republic of China, Republic of China (Taiwan), Táiwān, Zhōnghuá Mínguó, 中華民國
+Tajikistan | Dushanbe |  | Republic of Tajikistan, Toçikiston, Çumhuriyi Toçikiston, Ҷумҳурии Тоҷикистон
+Tanzania | Dodoma / Dar es Salaam |  | Jamhuri ya Muungano wa Tanzania, Tanzania, United Republic of, United Republic of Tanzania
+Thailand | Bangkok |  | Kingdom of Thailand, Prathet, Ratcha Anachak Thai, Thai, ราชอาณาจักรไทย
+Timor-Leste | Dili |  | Democratic Republic of Timor-Leste, East Timor, República Democrática de Timor-Leste, Repúblika Demokrátika Timór-Leste, Timor, Timor Lorosae, Timór Lorosa'e
+Togo | Lomé |  | République Togolaise, Togolese, Togolese Republic
+Tokelau | Fakaofo |  | 
+Tonga | Nuku'alofa |  | Kingdom of Tonga
+Trinidad and Tobago | Port of Spain |  | Republic of Trinidad and Tobago
+Tunisia | Tunis |  | Republic of Tunisia, Tunisian Republic, al-Jumhūriyyah at-Tūnisiyyah
+Turkmenistan | Ashgabat |  | 
+Turks and Caicos Islands | Cockburn Town |  | 
+Tuvalu | Funafuti |  | 
+Türkiye | Ankara |  | Republic of Turkey, Republic of Türkiye, Turkey, Turkiye, Türkiye Cumhuriyeti
+Uganda | Kampala |  | Jamhuri ya Uganda, Republic of Uganda
+Ukraine | Kyiv | Kiev | Ukrayina
+United Arab Emirates | Abu Dhabi |  | Emirates, UAE
+United Kingdom | London |  | Britain, England, Great Britain, UK, United Kingdom of Great Britain and Northern Ireland
+United States | Washington D.C. | Washington, Washington DC | America, US, USA, United States of America
+United States Minor Outlying Islands |  |  | 
+United States Virgin Islands | Charlotte Amalie |  | Virgin Islands of the United States, Virgin Islands, U.S.
+Uruguay | Montevideo |  | Oriental Republic of Uruguay, República Oriental del Uruguay
+Uzbekistan | Tashkent |  | O‘zbekiston Respublikasi, Republic of Uzbekistan, Ўзбекистон Республикаси
+Vanuatu | Port Vila |  | Republic of Vanuatu, Ripablik blong Vanuatu, République de Vanuatu
+Vatican City | Vatican City | Vatican | Holy See, Holy See (Vatican City State), Stato della Città del Vaticano, Vatican, Vatican City State
+Venezuela | Caracas |  | Bolivarian Republic of Venezuela, República Bolivariana de Venezuela, Venezuela, Bolivarian Republic of
+Vietnam | Hanoi |  | Cộng hòa Xã hội chủ nghĩa Việt Nam, Socialist Republic of Vietnam, Viet Nam
+Wallis and Futuna | Mata-Utu |  | Territoire des îles Wallis et Futuna, Territory of the Wallis and Futuna Islands
+Western Sahara | El Aaiún | Laayoune | Sahrawi Arab Democratic Republic, Taneẓroft Tutrimt
+Yemen | Sana'a / Aden | Sanaa | Republic of Yemen, Yemeni Republic, al-Jumhūriyyah al-Yamaniyyah
+Zambia | Lusaka |  | Republic of Zambia
+Zimbabwe | Harare |  | Republic of Zimbabwe
+Åland Islands | Mariehamn |  | Aaland, Ahvenanmaa, Aland
