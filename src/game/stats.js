@@ -1,8 +1,9 @@
 import { marksFor } from './daily.js';
+import { totalMs } from './analytics.js';
 
 const KEY = 'whereabouts:stats:v1';
 
-export const emptyStats = () => ({ bestStreak: 0, bests: {}, daily: {} });
+export const emptyStats = () => ({ bestStreak: 0, bests: {}, daily: {}, life: { answered: 0, correct: 0, ms: 0 } });
 
 // Saved in this browser only. Private windows or blocked storage just mean nothing is remembered.
 export function loadStats() {
@@ -27,7 +28,16 @@ export const settingsKey = (st) =>
  * { streak: bool, score: bool, previous: number|undefined }.
  */
 export function recordGame(stats, s) {
-  const out = { ...stats, bests: { ...stats.bests } };
+  const life = stats.life ?? emptyStats().life;
+  const history = s.history ?? [];
+  const out = {
+    ...stats, bests: { ...stats.bests },
+    life: {
+      answered: life.answered + history.filter((h) => !h.skipped).length,
+      correct: life.correct + history.filter((h) => h.allCorrect).length,
+      ms: life.ms + totalMs(history.filter((h) => !h.skipped)),
+    },
+  };
   const news = { streak: false, score: false, previous: undefined };
 
   if (s.bestStreak > stats.bestStreak) {
@@ -57,7 +67,7 @@ export function recordDaily(stats, key, s) {
   const mode = s.dailyMode ?? 'outline';
   const day = dayEntries(stats, key);
   if (day[mode]) return stats; // the first result of the day stands
-  const entry = { mode, score: s.score, max: s.maxScore, marks: marksFor(s.history) };
+  const entry = { mode, score: s.score, max: s.maxScore, marks: marksFor(s.history), ms: totalMs(s.history) };
   return { ...stats, daily: { ...stats.daily, [key]: { ...day, [mode]: entry } } };
 }
 

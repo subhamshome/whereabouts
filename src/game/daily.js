@@ -1,4 +1,5 @@
 import { createSession } from './session.js';
+import { fmtClock } from './analytics.js';
 
 export const DAILY_LENGTH = 10;
 // Everyone gets the same settings, so a score can be compared between friends.
@@ -43,4 +44,4 @@ export const marksFor = (history) =>
   history.map((h) => (!h.allCorrect ? '🟥' : h.hinted ? '🟨' : '🟩')).join('');
 
 export const shareText = (key, entry, url = '') =>
-  `Whereabouts ${key}${entry.mode && entry.mode !== 'outline' ? ` (${modeLabel(entry.mode)})` : ''}  ${entry.score}/${entry.max}\n${entry.marks}${url ? `\n${url}` : ''}`;
+  `Whereabouts ${key}${entry.mode && entry.mode !== 'outline' ? ` (${modeLabel(entry.mode)})` : ''}  ${entry.score}/${entry.max}${entry.ms ? ` in ${fmtClock(entry.ms)}` : ''}\n${entry.marks}${url ? `\n${url}` : ''}`;

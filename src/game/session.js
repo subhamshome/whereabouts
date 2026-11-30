@@ -75,9 +75,18 @@ export function skip(s) {
     maxScore: s.maxScore + fields.length,
     streak: 0,
     missed: [...s.missed, country.iso3],
-    history: [...s.history, { iso3: country.iso3, allCorrect: false, hinted: s.hintUsed }],
+    history: [...s.history, { iso3: country.iso3, allCorrect: false, hinted: s.hintUsed, skipped: true }],
     last: { iso3: country.iso3, parts: {}, allCorrect: false, points: 0, skipped: true },
   };
+}
+
+// Adds the time taken (in ms, pauses excluded) to the answer just recorded.
+export function stampTime(s, ms) {
+  if (!s.last || !s.history.length) return s;
+  const rounded = Math.round(ms);
+  const history = s.history.slice();
+  history[history.length - 1] = { ...history[history.length - 1], ms: rounded };
+  return { ...s, history, last: { ...s.last, ms: rounded } };
 }
 
 export function next(s) {

@@ -5,13 +5,14 @@ import { choicesFor } from '../game/deck.js';
 import { promptFor } from '../game/prompt.js';
 import { normalize } from '../game/normalize.js';
 import { acceptedAnswers } from '../game/matcher.js';
-import { submit, skip, next, useHint as applyHint, hints, fieldsToGuess, suggestionsFor } from '../game/session.js';
+import { submit, skip, next, stampTime, useHint as applyHint, hints, fieldsToGuess, suggestionsFor } from '../game/session.js';
+import { fmtTime } from '../game/analytics.js';
 
 const LABEL = { country: 'Country', capital: 'Capital' };
 const correctText = (country, field) =>
   (field === 'country' ? [country.name] : country.capitals).join(' / ');
 
-export default function Question({ s, setSession, pool, country, isLast }) {
+export default function Question({ s, setSession, pool, country, isLast, getMs = () => 0 }) {
   const { clue, input } = s.settings;
   const fields = fieldsToGuess(s.settings);
   const [answers, setAnswers] = useState({});
@@ -29,6 +30,9 @@ export default function Question({ s, setSession, pool, country, isLast }) {
 
   useEffect(() => { firstRef.current?.focus(); }, []);
   useEffect(() => { if (last) nextRef.current?.focus(); }, [last]);
+
+  // Record the answer together with how long it took (pauses not counted).
+  const record = (session) => setSession(stampTime(session, getMs()));
 
   const clearOffer = (field) => setOffer((o) => Object.fromEntries(Object.entries(o).filter(([f]) => f !== field)));
 
@@ -50,7 +54,7 @@ export default function Question({ s, setSession, pool, country, isLast }) {
         return;
       }
     }
-    setSession(submit(s, answers));
+    record(submit(s, answers));
   };
 
   // Clicking a suggestion fixes the spelling; the player still presses Check.
@@ -63,7 +67,7 @@ export default function Question({ s, setSession, pool, country, isLast }) {
   const pick = (field, value) => {
     const a = { ...answers, [field]: value };
     setAnswers(a);
-    if (fields.every((f) => a[f])) setSession(submit(s, a));
+    if (fields.every((f) => a[f])) record(submit(s, a));
   };
 
   const hintText = s.hintUsed ? hints(s) : null;
@@ -134,6 +138,7 @@ export default function Question({ s, setSession, pool, country, isLast }) {
           <p className={`verdict ${last.allCorrect ? 'good' : 'bad'}`} role="status">
             {last.allCorrect ? 'Correct' : last.skipped ? 'Skipped' : 'Not quite'}
             <span className="whole"> {country.name}{country.capitals.length ? `, ${country.capitals.join(' / ')}` : ''}</span>
+            {last.ms > 0 && <span className="took"> {fmtTime(last.ms)}</span>}
           </p>
         )}
 
@@ -146,7 +151,7 @@ export default function Question({ s, setSession, pool, country, isLast }) {
               {input === 'type' && !s.hintUsed && (
                 <button type="button" className="quiet" onClick={() => setSession(applyHint(s))}>Hint (half points)</button>
               )}
-              <button type="button" className="quiet" onClick={() => setSession(skip(s))}>Skip</button>
+              <button type="button" className="quiet" onClick={() => record(skip(s))}>Skip</button>
             </>
           )}
           {country.outline && (

@@ -36,6 +36,7 @@ On the home page you choose:
 While you play:
 
 - Press **Enter** to check an answer and **Enter** again for the next question.
+- The clock in the top bar counts the time you spend answering. **Pause** stops it and hides the question, and it also pauses by itself if you switch to another tab or app. Time on the answer screen is not counted. This works the same in the daily challenge and in free play.
 - **Hint** shows the first letter of each word, and halves the points for that question.
 - **Skip** counts as missed.
 - **Show location** opens a small globe under the picture with the place marked in gold. **Hide location** closes it. It is free: it does not change your points. Zoom it with the + and − buttons, the mouse wheel or a pinch, turn it by dragging or with the arrow keys, and press **Reset** to return to the start. Zooming in past 4x loads more detailed coastlines.
@@ -48,6 +49,8 @@ While you play:
 **Streaks.** Your best run of correct answers and your best score for each set of settings are remembered, and the results page says when you beat one. These are saved in the browser only, so they are per device and are lost if site data is cleared. The settings you pick on the home page are still not saved.
 
 **On a phone.** The layout switches to one column, buttons and options get touch-sized, the picture is kept short so the answer box stays visible above the keyboard, and Start stays at the bottom of the home page.
+
+The results page has a **How it went** section: total time, average per question, fastest and slowest place, average time when right versus missed, hints and skips, a bar for the time on each question, and right answers and average time by region. The home page also shows a lifetime line (answers, share right, average time) and your daily times. Like the other stats, these live in the browser only.
 
 At the end you can replay only the places you missed, play again with the same settings, or go Home.
 

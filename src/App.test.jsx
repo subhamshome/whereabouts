@@ -336,3 +336,33 @@ describe('daily challenge and streaks', () => {
     expect(screen.getByAltText('Flag to identify')).toBeTruthy();
   });
 });
+
+describe('timer and pause', () => {
+  it('shows a clock, and pausing hides the question until you resume', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Play today.s Outline challenge/ }));
+    expect(screen.getByRole('timer').textContent).toBe('0:00');
+    await user.click(screen.getByRole('button', { name: 'Pause' }));
+    expect(screen.getByText('Paused')).toBeTruthy();
+    expect(document.querySelector('.play-body').className).toMatch(/paused/);
+    await user.click(screen.getAllByRole('button', { name: 'Resume' })[0]);
+    expect(screen.queryByText('Paused')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy();
+  });
+
+  it('cannot pause once the answer is in, and the results show time figures', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Play today.s Outline challenge/ }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
+    expect(screen.getByRole('button', { name: 'Pause' }).disabled).toBe(true);
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    for (let i = 1; i < 10; i++) {
+      await user.click(screen.getByRole('button', { name: 'Skip' }));
+      await user.click(screen.getByRole('button', { name: i === 9 ? 'See results' : 'Next' }));
+    }
+    expect(screen.getByRole('heading', { name: 'How it went' })).toBeTruthy();
+    expect(screen.getByText('Skipped')).toBeTruthy();
+  });
+});

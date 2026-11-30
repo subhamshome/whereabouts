@@ -199,3 +199,36 @@ button, input { font: inherit; color: inherit; }
   .results .actions, .daily .actions { display: grid; grid-template-columns: 1fr; }
   .share-note { grid-column: 1 / -1; }
 }
+
+/* timer and pause */
+.timer { font-weight: 600; color: var(--ink); }
+.play-body { position: relative; }
+.play-body.paused .question { visibility: hidden; }
+.pause-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px;
+  background: color-mix(in srgb, var(--sea-deep) 92%, transparent); border-radius: 14px; min-height: 240px; }
+.pause-cover p { margin: 0; font-size: 1.6rem; font-weight: 700; }
+.took { color: var(--muted); font-size: 0.95rem; font-weight: 400; margin-left: 6px; }
+.lifetime { color: var(--muted); margin: -16px 0 24px; }
+.best + .lifetime { margin-top: -18px; }
+
+/* results analytics */
+.analytics { margin: 24px 0 8px; }
+.analytics h3 { font-size: 1rem; margin: 24px 0 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0; }
+.tile { background: var(--sea); border: 1px solid var(--sea-line); border-radius: var(--radius); padding: 10px 14px; }
+.tile dt { color: var(--muted); font-size: 0.85rem; }
+.tile dd { margin: 2px 0 0; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile-sub { display: block; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+.timebars { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: 4px; height: 90px; }
+.timebars li { flex: 1 1 0; max-width: 36px; height: 100%; display: flex; align-items: flex-end; }
+.timebars i { display: block; width: 100%; border-radius: 3px 3px 0 0; background: var(--muted); }
+.timebars .right i { background: var(--good); }
+.timebars .wrong i { background: var(--bad); }
+.regions { width: 100%; border-collapse: collapse; }
+.regions th, .regions td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--sea); font-weight: 400; }
+.regions thead th { color: var(--muted); font-size: 0.85rem; }
+.regions tbody th { font-weight: 600; }
+@media (max-width: 760px) {
+  .bar .quiet.small { margin-left: auto; }
+  .lifetime { margin-top: -12px; }
+}

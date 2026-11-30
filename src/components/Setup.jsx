@@ -3,6 +3,7 @@ import countries from '../data/countries.json';
 import { playable } from '../game/deck.js';
 import { DAILY_MODES, dateKey } from '../game/daily.js';
 import { dailyStreak, dayEntries } from '../game/stats.js';
+import { fmtClock, fmtTime } from '../game/analytics.js';
 import ShareButton from './ShareButton.jsx';
 
 const CATEGORY_LABELS = [
@@ -50,7 +51,7 @@ function DailyCard({ stats, onDaily }) {
               <span className="dm-name">{label}</span>
               {entry ? (
                 <>
-                  <span className="dm-result"><strong>{entry.score} of {entry.max}</strong> <span className="marks">{entry.marks}</span></span>
+                  <span className="dm-result"><strong>{entry.score} of {entry.max}</strong>{entry.ms ? ` in ${fmtClock(entry.ms)}` : ''} <span className="marks">{entry.marks}</span></span>
                   <ShareButton day={today} entry={entry} className="quiet small" />
                 </>
               ) : (
@@ -80,6 +81,12 @@ export default function Setup({ settings, onChange, onStart, stats, onDaily }) {
       <h1>Whereabouts</h1>
       <p className="lede">Name the country or its capital from a shape or a flag.</p>
       {stats.bestStreak > 0 && <p className="best">Best streak: {stats.bestStreak} in a row</p>}
+      {stats.life?.answered > 0 && (
+        <p className="lifetime">
+          {stats.life.answered} answered, {Math.round((stats.life.correct / stats.life.answered) * 100)}% right
+          {stats.life.ms > 0 ? `, ${fmtTime(stats.life.ms / stats.life.answered)} on average` : ''}.
+        </p>
+      )}
 
       <DailyCard stats={stats} onDaily={onDaily} />
       <h2 className="free-h">Free play</h2>
