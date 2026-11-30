@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import {
   geoConicConformal, geoAzimuthalEqualArea, geoPath, geoGraticule,
-  geoArea, geoCentroid, geoDistance, geoBounds,
+  geoArea, geoCentroid, geoDistance, geoBounds, geoAlbersUsa,
 } from 'd3-geo';
 
 const W = 640;
@@ -49,9 +49,27 @@ export function projectionFor(framing) {
 
 // Country shape on a chart: fitted to the frame, with graticule lines whose
 // spacing follows the zoom so a tiny island still gets a readable grid.
-export default function Outline({ geometry }) {
+function usaLayout(feature, geometry) {
+  // No graticule: the insets would make the lines meaningless. Parts outside the three
+  // regions (far Pacific islands) are simply not drawn.
+  const projection = geoAlbersUsa().fitExtent([[40, 30], [W - 40, H - 30]], feature);
+  const path = geoPath(projection);
+  const parts = geometry.type === 'MultiPolygon'
+    ? geometry.coordinates.map((coordinates) => ({ type: 'Polygon', coordinates })) : [];
+  const dots = parts.flatMap((part) => {
+    const [[x0, y0], [x1, y1]] = path.bounds(part);
+    const ok = [x0, y0, x1, y1].every(Number.isFinite);
+    return ok && x1 - x0 < DOT_BELOW && y1 - y0 < DOT_BELOW ? [[(x0 + x1) / 2, (y0 + y1) / 2]] : [];
+  });
+  return { shape: path(feature) ?? '', grid: '', dots };
+}
+
+// The USA is drawn the way American maps do: the lower 48 in place, with Alaska and Hawaii
+// moved into the corner, instead of cutting Alaska off at the edge of the frame.
+export default function Outline({ geometry, albersUsa = false }) {
   const { shape, grid, dots } = useMemo(() => {
     const feature = { type: 'Feature', geometry };
+    if (albersUsa) return usaLayout(feature, geometry);
     const framing = { type: 'Feature', geometry: framingGeometry(geometry) };
     const projection = projectionFor(framing);
     // Roughly how many pixels one degree covers here.

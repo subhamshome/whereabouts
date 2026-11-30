@@ -79,7 +79,7 @@ export default function Question({ s, setSession, pool, country, isLast, getMs =
           {clue === 'flag' ? (
             <img className="flag" src={flagSrc} alt="Flag to identify" />
           ) : (
-            <Outline geometry={country.outline} />
+            <Outline geometry={country.outline} albersUsa={country.iso3 === 'USA'} />
           )}
         </div>
         {clue === 'both' && <img className="flag-below" src={flagSrc} alt="Flag to identify" />}

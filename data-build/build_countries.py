@@ -293,13 +293,25 @@ for c in sorted(meta, key=lambda x: x["name"]["common"]):
     # detailed, and GISCO (not Natural Earth, which is cruder still) is the area check.
     if iso3 in USE_NATURAL_EARTH:
         candidates = []
-    tiny = iso3 in gisco and iso3 in gb and (iso3 in PREFER_GB or span([pt for p in polys_of(gisco[iso3]) for pt in p[0]]) < TINY_DEG)
+    # Hand-prepared OpenStreetMap outlines (data-build/osm/<ISO3>.geojson) beat every other source:
+    # they exist for places where all the bulk datasets are a few dozen points (Bouvet Island,
+    # Sint Maarten, Saint Martin).
+    osm_file = Path(__file__).parent / "osm" / f"{iso3}.geojson"
+    if osm_file.exists():
+        osm_geom = json.loads(osm_file.read_text())["geometry"]
+        osm_geom = {"type": "MultiPolygon", "coordinates": [flat2d(p) for p in polys_of(osm_geom)]}
+        candidates = [("OpenStreetMap", osm_geom, None)]
+        credits.append((c["name"]["common"], "Open Data Commons Open Database License 1.0",
+                        "OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"))
+    tiny = not osm_file.exists() and iso3 in gisco and iso3 in gb and (iso3 in PREFER_GB or span([pt for p in polys_of(gisco[iso3]) for pt in p[0]]) < TINY_DEG)
     if tiny:
         candidates.reverse()
     for name, cand, info in candidates:
         why = None
         if crosses_dateline(cand):
             why = "crosses the date line"
+        elif name == "OpenStreetMap":
+            why = None  # prepared by hand, so no area check against the cruder datasets
         elif tiny and name == "geoBoundaries":
             ratio = planar_area(cand) / max(planar_area(gisco[iso3]), 1e-12)
             if not 0.75 < ratio < 1.5:  # a bit stricter: the US Virgin Islands file lacks St Thomas and St John

@@ -78,6 +78,6 @@ describe('outline detail survives the build', () => {
     for (const n of ['Netherlands', 'Iceland', 'Greece']) expect(biggestRing(n), n).toBeGreaterThan(300);
   });
   it('records where each outline came from', () => {
-    for (const c of countries) expect(['Eurostat GISCO', 'geoBoundaries', 'Natural Earth'], c.name).toContain(c.outlineSource);
+    for (const c of countries) expect(['Eurostat GISCO', 'geoBoundaries', 'Natural Earth', 'OpenStreetMap'], c.name).toContain(c.outlineSource);
   });
 });
