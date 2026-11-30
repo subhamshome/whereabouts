@@ -278,3 +278,24 @@ describe('defaults on load', () => {
     expect(screen.getByText('250 places ready')).toBeTruthy();
   });
 });
+
+describe('region chips', () => {
+  it('the Antarctica chip finds the Antarctic places', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByLabelText(/^Territories/));        // these places are territories
+    await user.click(screen.getByRole('button', { name: 'Antarctica' }));
+    expect(screen.getByText('5 places ready')).toBeTruthy();
+  });
+  it('every region chip matches at least one place', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByLabelText(/^Disputed/));
+    await user.click(screen.getByLabelText(/^Territories/));
+    for (const name of ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Antarctica']) {
+      await user.click(screen.getByRole('button', { name }));
+      expect(screen.queryByText(/Nothing matches/), name).toBeNull();
+      await user.click(screen.getByRole('button', { name }));       // untick again
+    }
+  });
+});

@@ -9,7 +9,11 @@ const CATEGORY_LABELS = [
 ];
 const categoryCount = (c) => countries.filter((x) => x.category === c).length;
 
-const REGIONS = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Antarctic'];
+// [value in the data, label on the chip]. The filter matches the data's own region name.
+const REGIONS = [
+  ['Africa', 'Africa'], ['Americas', 'Americas'], ['Asia', 'Asia'], ['Europe', 'Europe'],
+  ['Oceania', 'Oceania'], ['Antarctic', 'Antarctica'],
+];
 
 function Choice({ legend, value, options, onChange }) {
   return (
@@ -54,10 +58,10 @@ export default function Setup({ settings, onChange, onStart }) {
             World
           </button>
           <span className="chip-sep" aria-hidden="true">|</span>
-          {REGIONS.map((r) => (
+          {REGIONS.map(([r, label]) => (
             <button type="button" key={r} aria-pressed={settings.regions.includes(r)}
               className={settings.regions.includes(r) ? 'chip on' : 'chip'} onClick={() => toggleRegion(r)}>
-              {r}
+              {label}
             </button>
           ))}
         </div>
