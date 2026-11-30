@@ -12,6 +12,17 @@ const DEFAULTS = {
   categories: ['country'],
 };
 
+function Credits() {
+  return (
+    <footer className="credits">
+      Map data: Eurostat GISCO (&copy; EuroGeographics), geoBoundaries and Natural Earth.
+      Names and capitals: <a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">mledoze/countries</a> (ODbL).
+      Flags: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noreferrer">flag-icons</a> (MIT).
+      Some outlines &copy; OpenStreetMap contributors.
+    </footer>
+  );
+}
+
 export default function App() {
   const [settings, setSettings] = useState(DEFAULTS);
   const [session, setSession] = useState(null);
@@ -20,11 +31,14 @@ export default function App() {
     setSession(createSession(countries, settings));
   };
 
-  if (!session) return <Setup settings={settings} onChange={setSettings} onStart={start} />;
-  if (session.finished) {
-    return <Results session={session} onSettings={() => setSession(null)}
+  let screen;
+  if (!session) screen = <Setup settings={settings} onChange={setSettings} onStart={start} />;
+  else if (session.finished) {
+    screen = <Results session={session} onSettings={() => setSession(null)}
       onAgain={() => setSession(createSession(countries, session.settings))}
       onReview={() => setSession(reviewMissed(session, countries))} />;
+  } else {
+    screen = <Play session={session} setSession={setSession} onQuit={() => setSession({ ...session, finished: true })} />;
   }
-  return <Play session={session} setSession={setSession} onQuit={() => setSession({ ...session, finished: true })} />;
+  return <>{screen}<Credits /></>;
 }
