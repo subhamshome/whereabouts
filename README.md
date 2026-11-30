@@ -53,17 +53,17 @@ At the end you can replay only the places you missed, play again with the same s
 
 ## Putting it online
 
-The build is a folder of static files, so any static host works. Private GitHub repositories are fine.
+The build is a folder of static files, so any static host works. The game is hosted on Netlify, from a private GitHub repository.
 
-**Vercel** (free Hobby plan, for personal non-commercial projects):
+**Netlify** (free plan):
 1. Push the project to a GitHub repository, which can be private.
-2. In Vercel choose **Add New, Project**, and import the repository. The first time, Vercel asks permission to see your private repositories.
-3. Vercel detects Vite. The settings should be Build Command `npm run build` and Output Directory `dist`.
-4. Deploy. Each push to your main branch redeploys.
+2. In Netlify choose **Add new project, Import from Git**, pick GitHub, and select the repository. The first time, Netlify asks permission to see your private repositories.
+3. Set Build command `npm run build` and Publish directory `dist`.
+4. Deploy. Each push to `main` redeploys. If a build fails on the Node version, set the environment variable `NODE_VERSION` to `20`.
 
-Netlify and Cloudflare Pages work the same way, with the same build command and output folder. GitHub Pages also works, but private repositories need a paid GitHub plan for it.
+A site made by dragging the `dist` folder onto Netlify cannot be linked to Git later, so use **Import from Git** from the start.
 
-Before you share the link, read [DATA_CREDITS.md](DATA_CREDITS.md). The map data comes from Eurostat GISCO, geoBoundaries and Natural Earth, and the names and capitals from mledoze/countries. Some of these ask for attribution, and the ODbL data asks for share-alike. Add a visible credit line to the page.
+Before you share the link, read [DATA_CREDITS.md](DATA_CREDITS.md). The map data comes from Eurostat GISCO, geoBoundaries and Natural Earth, and the names and capitals from mledoze/countries. Some of these ask for attribution, and the ODbL data asks for share-alike. The page already shows a credit line.
 
 The built page is about 4.4 MB (1.4 MB compressed), mostly the country outlines.
 
