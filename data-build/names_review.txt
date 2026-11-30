@@ -224,7 +224,7 @@ Timor-Leste | Dili |  | Democratic Republic of Timor-Leste, East Timor, Repúbli
 Togo | Lomé |  | République Togolaise, Togolese, Togolese Republic
 Tokelau | Fakaofo |  | 
 Tonga | Nuku'alofa |  | Kingdom of Tonga
-Trinidad and Tobago | Port of Spain |  | Republic of Trinidad and Tobago
+Trinidad and Tobago | Port of Spain |  | Republic of Trinidad and Tobago, TNT
 Tunisia | Tunis |  | Republic of Tunisia, Tunisian Republic, al-Jumhūriyyah at-Tūnisiyyah
 Turkmenistan | Ashgabat |  | 
 Turks and Caicos Islands | Cockburn Town |  | 

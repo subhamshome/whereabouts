@@ -19,7 +19,7 @@ function Credits() {
     <footer className="credits">
       Map data: Eurostat GISCO (&copy; EuroGeographics), geoBoundaries and Natural Earth.
       Names and capitals: <a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">mledoze/countries</a> (ODbL).
-      Flags: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noreferrer">flag-icons</a> (MIT).
+      Flags: <a href="https://github.com/hampusborgos/country-flags" target="_blank" rel="noreferrer">country-flags</a> (Wikimedia Commons, public domain).
       Some outlines &copy; OpenStreetMap contributors.
     </footer>
   );

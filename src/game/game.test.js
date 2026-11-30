@@ -232,3 +232,10 @@ describe('did you mean', () => {
     });
   });
 });
+
+describe('nicknames', () => {
+  it('accepts TNT for Trinidad and Tobago, in any case and with a trailing space', () => {
+    expect(ok('TNT', 'TTO').correct).toBe(true);
+    expect(ok('tnt ', 'TTO').correct).toBe(true);
+  });
+});

@@ -88,7 +88,7 @@ You only need this to change the data. `src/data/countries.json` and `public/fla
 The script uses only the Python 3 standard library and needs the raw files below. Put each in a new empty folder, and run Python with `-I`:
 
 ```bash
-python3 -I data-build/build_countries.py RAW_DIR . GEOBOUNDARIES_DIR GISCO_FILE
+python3 -I data-build/build_countries.py RAW_DIR . GEOBOUNDARIES_DIR GISCO_FILE FLAGS_DIR
 ```
 
 - `RAW_DIR` holds:
@@ -98,6 +98,6 @@ python3 -I data-build/build_countries.py RAW_DIR . GEOBOUNDARIES_DIR GISCO_FILE
 - `GEOBOUNDARIES_DIR` is optional. It holds `all.json` (the geoBoundaries gbOpen ADM0 catalogue), `files/<ISO3>.geojson` (simplified shapes) and, optionally, `full/<ISO3>.geojson` (full-resolution shapes).
 - `GISCO_FILE` is optional. It is Eurostat's `CNTR_RG_01M_2020_4326.geojson`.
 
-The script also rewrites `DATA_CREDITS.md`. Flags are copied from the `flag-icons` package, so run `npm install` first.
+The script also rewrites `DATA_CREDITS.md`. Flags come from the optional fifth argument, the `svg/` folder of [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) (Wikimedia Commons flags in their real proportions, public domain).
 
 To change which names and capitals are accepted, edit the `ALIASES`, `CAPITAL_ALIASES` and `MULTI_CAPITALS` tables at the top of the script and rebuild. [data-build/names_review.txt](data-build/names_review.txt) lists what is accepted for each place.
