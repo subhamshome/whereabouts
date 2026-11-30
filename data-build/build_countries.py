@@ -110,6 +110,9 @@ def decimals_for(size_deg):
 
 # Narrow countries that GISCO draws badly even though they are not tiny (Gambia comes out as a box with blobs).
 PREFER_GB = {"GMB"}
+# Eurostat GISCO leaves Jammu and Kashmir out of India altogether (it shows it as disputed, up to 33.2 N).
+# Natural Earth draws India as administered, including Jammu, Kashmir and Ladakh (up to 35.5 N).
+USE_NATURAL_EARTH = {"IND"}
 TINY_DEG = 1.0           # places narrower than this prefer the more detailed geoBoundaries outline
 MIN_PART_SHARE = 0.0005  # drop islets smaller than this share of the country...
 MIN_PART_AREA = 1e-5     # ...and smaller than this (sq. degrees), so atolls survive
@@ -288,6 +291,8 @@ for c in sorted(meta, key=lambda x: x["name"]["common"]):
     # GISCO is a 1:1 million product: a few dozen points for a place under a degree wide, so
     # Gibraltar, Nauru or Singapore come out as blobs. For those, geoBoundaries is far more
     # detailed, and GISCO (not Natural Earth, which is cruder still) is the area check.
+    if iso3 in USE_NATURAL_EARTH:
+        candidates = []
     tiny = iso3 in gisco and iso3 in gb and (iso3 in PREFER_GB or span([pt for p in polys_of(gisco[iso3]) for pt in p[0]]) < TINY_DEG)
     if tiny:
         candidates.reverse()
