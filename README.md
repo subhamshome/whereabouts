@@ -56,6 +56,10 @@ The results page has a **How it went** section: total time, average per question
 
 At the end you can replay only the places you missed, play again with the same settings, or go Home.
 
+## Licence
+
+Code is MIT licensed; see [LICENSE](LICENSE). The data in `src/data/` and the flags in `public/flags/` keep their original licences; see [DATA_CREDITS.md](DATA_CREDITS.md).
+
 ## Putting it online
 
 The build is a folder of static files, so any static host works. The game is hosted on Netlify at [whereabouts.subhamshome.com](https://whereabouts.subhamshome.com), deployed from this GitHub repository.
