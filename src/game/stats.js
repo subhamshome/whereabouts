@@ -14,6 +14,19 @@ export function loadStats() {
   return emptyStats();
 }
 
+// The stats as they are in storage right now, for when another tab may have saved since this one
+// loaded. If storage is empty or blocked, the copy held in memory is kept instead.
+export function freshStats(current) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (raw && typeof raw === 'object') return { ...emptyStats(), ...raw };
+  } catch { /* fall through */ }
+  return current;
+}
+
+// True when a `storage` event means the saved stats changed (or all storage was cleared).
+export const isStatsEvent = (e) => e.key === null || e.key === KEY;
+
 export function saveStats(stats) {
   try { localStorage.setItem(KEY, JSON.stringify(stats)); } catch { /* ignore */ }
 }

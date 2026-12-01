@@ -1,9 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import countries from '../data/countries.json';
+import { loadCountries } from '../data/outlines.js';
 import { fmtTime, fmtClock, summarize, totalMs } from './analytics.js';
 import { createSession, submit, skip, stampTime, currentCountry, next } from './session.js';
 import { emptyStats, recordGame } from './stats.js';
 import { shareText } from './daily.js';
+
+const countries = await loadCountries();
 
 const by = Object.fromEntries(countries.map((c) => [c.iso3, c]));
 

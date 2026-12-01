@@ -1,4 +1,4 @@
-import countries from '../data/countries.json';
+import { places as countries } from '../data/outlines.js';
 import { dateKey, marksFor } from '../game/daily.js';
 import { dailyStreak, dayEntries } from '../game/stats.js';
 import { summarize, fmtClock, fmtTime } from '../game/analytics.js';

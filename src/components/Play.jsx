@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import countries from '../data/countries.json';
+import { places as countries } from '../data/outlines.js';
 import { playable } from '../game/deck.js';
 import { currentCountry } from '../game/session.js';
 import { fmtClock, totalMs } from '../game/analytics.js';

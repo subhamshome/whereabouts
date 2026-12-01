@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { geoArea } from 'd3-geo';
-import countries from './data/countries.json';
+import { loadCountries } from './data/outlines.js';
 import { framingGeometry } from './components/Outline.jsx';
 
 const by = (n) => countries.find((c) => c.name === n);
@@ -25,6 +25,8 @@ describe('outline data and framing', () => {
 
 import { geoPath } from 'd3-geo';
 import { projectionFor } from './components/Outline.jsx';
+
+const countries = await loadCountries();
 
 // Real-world width/height of a country, measured on the ground, versus as drawn.
 function groundAspect(name) {

@@ -9,9 +9,12 @@ export const CATEGORIES = ['country', 'disputed', 'territory'];
  *             categories: ('country'|'disputed'|'territory')[] }
  * A country is playable only if it has the clue AND every answer asked for.
  */
+// Names-only entries (before the outlines have loaded) carry a flag; full entries carry the shape itself.
+const hasOutline = (c) => (c.outline !== undefined ? !!c.outline : !!c.hasOutline);
+
 export function playable(country, settings) {
   const { clue, guess, regions = [], categories = CATEGORIES } = settings;
-  if ((clue === 'outline' || clue === 'both') && !country.outline) return false;
+  if ((clue === 'outline' || clue === 'both') && !hasOutline(country)) return false;
   if ((clue === 'flag' || clue === 'both') && !country.flag) return false;
   if ((guess === 'capital' || guess === 'both') && country.capitals.length === 0) return false;
   if (regions.length && !regions.includes(country.region)) return false;

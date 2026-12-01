@@ -2,8 +2,10 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import countries from './data/countries.json';
+import { loadCountries } from './data/outlines.js';
 import Locator, { zoomView, panView, MAX_ZOOM } from './components/Locator.jsx';
+
+const countries = await loadCountries();
 
 afterEach(cleanup);
 const by = (n) => countries.find((c) => c.name === n);

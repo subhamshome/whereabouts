@@ -3,9 +3,11 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { useState } from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import countries from './data/countries.json';
+import { loadCountries } from './data/outlines.js';
 import Question from './components/Question.jsx';
 import { createSession } from './game/session.js';
+
+const countries = await loadCountries();
 
 afterEach(cleanup);
 const by = (iso3) => countries.find((c) => c.iso3 === iso3);

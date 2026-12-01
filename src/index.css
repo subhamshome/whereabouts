@@ -11,7 +11,7 @@
   --good: #52c7a4;
   --bad: #f2745a;
   --radius: 10px;
-  font-family: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
   background: var(--sea-deep);
   line-height: 1.5;

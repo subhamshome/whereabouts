@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import countries from '../data/countries.json';
+import { places as countries } from '../data/outlines.js';
 import { playable } from '../game/deck.js';
 import { DAILY_MODES, dateKey, dailyShareText } from '../game/daily.js';
 import { dailyStreak, dayEntries } from '../game/stats.js';
@@ -35,7 +35,7 @@ function Choice({ legend, value, options, onChange }) {
   );
 }
 
-function DailyCard({ stats, onDaily }) {
+function DailyCard({ stats, onDaily, loading }) {
   const today = dateKey();
   const done = dayEntries(stats, today);
   const streak = dailyStreak(stats, today);
@@ -55,7 +55,7 @@ function DailyCard({ stats, onDaily }) {
                   <ShareButton day={today} entry={entry} className="quiet small" />
                 </>
               ) : (
-                <button type="button" className="primary small" onClick={() => onDaily(mode)}
+                <button type="button" className="primary small" disabled={loading} onClick={() => onDaily(mode)}
                   aria-label={`Play today’s ${label} challenge`}>Play</button>
               )}
             </li>
@@ -72,7 +72,7 @@ function DailyCard({ stats, onDaily }) {
   );
 }
 
-export default function Setup({ settings, onChange, onStart, stats, onDaily }) {
+export default function Setup({ settings, onChange, onStart, stats, onDaily, loading = false }) {
   const set = (patch) => onChange({ ...settings, ...patch });
   const ready = useMemo(() => countries.filter((c) => playable(c, settings)).length, [settings]);
   // No region picked means the whole world, so "World" is on exactly when the list is empty.
@@ -91,7 +91,7 @@ export default function Setup({ settings, onChange, onStart, stats, onDaily }) {
         </p>
       )}
 
-      <DailyCard stats={stats} onDaily={onDaily} />
+      <DailyCard stats={stats} onDaily={onDaily} loading={loading} />
       <h2 className="free-h">Free play</h2>
 
       <Choice legend="Clue" value={settings.clue} onChange={(clue) => set({ clue })}
@@ -131,8 +131,8 @@ export default function Setup({ settings, onChange, onStart, stats, onDaily }) {
       </fieldset>
 
       <div className="start-row">
-        <button className="primary" disabled={ready === 0} onClick={onStart}>Start</button>
-        <span className="count">{ready === 0 ? 'Nothing matches these settings.' : `${ready} places ready`}</span>
+        <button className="primary" disabled={ready === 0 || loading} onClick={onStart}>Start</button>
+        <span className="count">{ready === 0 ? 'Nothing matches these settings.' : loading ? 'Loading maps…' : `${ready} places ready`}</span>
       </div>
     </main>
   );

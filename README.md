@@ -48,7 +48,7 @@ While you play:
 
 **Daily challenge.** The home page has three daily sets of ten (outline, flag, and outline with flag), the same for everyone each day (chosen from the date, so no server is needed). Your result is saved, you can share it as a row of coloured squares, and playing on consecutive days builds a daily streak. Green is right, yellow is right with a hint, red is missed.
 
-**Streaks.** Your best run of correct answers and your best score for each set of settings are remembered, and the results page says when you beat one. These are saved in the browser only, so they are per device and are lost if site data is cleared. The settings you pick on the home page are still not saved.
+**Streaks.** Your best run of correct answers and your best score for each set of settings are remembered, and the results page says when you beat one. These are saved in the browser only, so they are per device and are lost if site data is cleared. The settings you pick on the home page are saved too, so they are there next time. If you have the game open in two tabs, each one picks up the other's results.
 
 **On a phone.** The layout switches to one column, buttons and options get touch-sized, the picture is kept short so the answer box stays visible above the keyboard, and Start stays at the bottom of the home page.
 
@@ -56,9 +56,11 @@ The results page has a **How it went** section: total time, average per question
 
 At the end you can replay only the places you missed, play again with the same settings, or go Home.
 
-## Licence
+## License
 
 Code is MIT licensed; see [LICENSE](LICENSE). The data in `src/data/` and the flags in `public/flags/` keep their original licences; see [DATA_CREDITS.md](DATA_CREDITS.md).
+
+The Bricolage Grotesque font is served from this site (via the `@fontsource-variable/bricolage-grotesque` package) under the SIL Open Font License, so visitors' browsers do not contact Google.
 
 ## Putting it online
 
@@ -80,7 +82,7 @@ A site made by dragging the `dist` folder onto Netlify cannot be linked to Git l
 
 Before you share the link, read [DATA_CREDITS.md](DATA_CREDITS.md). The map data comes from Eurostat GISCO, geoBoundaries and Natural Earth, and the names and capitals from mledoze/countries. Some of these ask for attribution, and the ODbL data asks for share-alike. The page already shows a credit line.
 
-The built page is about 4.4 MB (1.4 MB compressed), mostly the country outlines.
+The page itself is about 0.4 MB (130 KB compressed) and shows at once. The country outlines are a separate file of about 1.5 MB (770 KB compressed) that loads right after, so the Start button reads "Loading maps…" for a moment on a slow connection.
 
 ## How it is built
 
@@ -88,9 +90,10 @@ The built page is about 4.4 MB (1.4 MB compressed), mostly the country outlines.
 src/
   game/         answer matching, deck building, scoring (plain JavaScript, tested)
   components/   Setup, Play, Question, Outline, Locator, Results
-  data/         countries.json: names, capitals, flags and outlines for all 250 places
+  data/         countries.json: names, capitals and flags for all 250 places
+                outlines.json: their outlines, packed (see data-build/pack_outlines.py); outlines.js unpacks them
 public/flags/   one SVG flag per place
-data-build/     Python script that builds countries.json and the flags
+data-build/     Python scripts that build countries.json, outlines.json and the flags
 ```
 
 - Each outline is drawn with its own projection (a conic projection fitted to the country, or a polar view near the poles), so shapes keep their true proportions.
@@ -98,7 +101,7 @@ data-build/     Python script that builds countries.json and the flags
 
 ## Rebuilding the data
 
-You only need this to change the data. `src/data/countries.json` and `public/flags/` are already built and committed.
+You only need this to change the data. `src/data/countries.json`, `src/data/outlines.json` and `public/flags/` are already built and committed.
 
 The script uses only the Python 3 standard library and needs the raw files below. Put each in a new empty folder, and run Python with `-I`:
 

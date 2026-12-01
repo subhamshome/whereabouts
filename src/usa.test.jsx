@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import countries from './data/countries.json';
+import { loadCountries } from './data/outlines.js';
 import Outline from './components/Outline.jsx';
+
+const countries = await loadCountries();
 
 afterEach(cleanup);
 const by = (iso3) => countries.find((c) => c.iso3 === iso3);

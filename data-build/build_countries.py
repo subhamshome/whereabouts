@@ -1,4 +1,4 @@
-"""Build src/data/countries.json and public/flags/*.svg for the geo game.
+"""Build src/data/countries.json, src/data/outlines.json and public/flags/*.svg for the geo game.
 
 Usage (run with -I so nothing is imported from the data directory):
   python3 -I build_countries.py RAW_DIR PROJECT_DIR [GEOBOUNDARIES_DIR] [GISCO_GEOJSON]
@@ -350,9 +350,15 @@ for c in sorted(meta, key=lambda x: x["name"]["common"]):
         "outline": geom,
     })
 
-dest = proj / "src" / "data" / "countries.json"
-dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-print(f"{len(out)} entries -> {dest} ({dest.stat().st_size/1e6:.2f} MB)")
+# Names go to src/data/countries.json and the packed outlines to src/data/outlines.json.
+import subprocess
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    full = Path(tmp) / "full.json"
+    full.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("pack_outlines.py")),
+                    str(full), str(proj / "src" / "data")], check=True)
+print(f"{len(out)} entries")
 print("no outline:", no_outline)
 from collections import Counter
 print("outline sources:", dict(Counter(x["outlineSource"] for x in out)))

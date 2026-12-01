@@ -3,6 +3,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App.jsx';
+import { loadCountries } from './data/outlines.js';
 
 afterEach(() => { cleanup(); localStorage.clear(); });
 
@@ -65,7 +66,7 @@ describe('app flow', () => {
 
   it('draws an outline for every country that has one', () => {
     // geometry projection must not throw for any shape (antimeridian, tiny islands)
-    return import('./data/countries.json').then(async ({ default: data }) => {
+    return loadCountries().then(async (data) => {
       const { default: Outline } = await import('./components/Outline.jsx');
       for (const c of data.filter((x) => x.outline)) {
         render(<Outline geometry={c.outline} />);
@@ -131,13 +132,13 @@ describe('outline and flag together', () => {
 
 describe('tiny islands stay visible', () => {
   it('marks Tuvalu atolls with dots', async () => {
-    const { default: data } = await import('./data/countries.json');
+    const data = await loadCountries();
     const { default: Outline } = await import('./components/Outline.jsx');
     render(<Outline geometry={data.find((c) => c.name === 'Tuvalu').outline} />);
     expect(document.querySelectorAll('.outline-dot').length).toBeGreaterThanOrEqual(5);
   });
   it('adds no dots for a big compact country', async () => {
-    const { default: data } = await import('./data/countries.json');
+    const data = await loadCountries();
     const { default: Outline } = await import('./components/Outline.jsx');
     render(<Outline geometry={data.find((c) => c.name === 'Germany').outline} />);
     expect(document.querySelectorAll('.outline-dot').length).toBeLessThanOrEqual(3);
@@ -238,10 +239,11 @@ describe('World and regions', () => {
   });
 });
 
-describe('setup is not saved', () => {
-  it('choices survive Home within a visit but reset on refresh', async () => {
+describe('setup is remembered', () => {
+  const see = (l) => within(screen.getByRole('group', { name: 'Clue' })).getByLabelText(l);
+
+  it('choices survive Home within a visit and come back after a refresh', async () => {
     const user = userEvent.setup();
-    const see = (l) => within(screen.getByRole('group', { name: 'Clue' })).getByLabelText(l);
     const { unmount } = render(<App />);
     expect(see('Outline').checked).toBe(true);
     await user.click(see('Flag'));
@@ -253,10 +255,42 @@ describe('setup is not saved', () => {
     expect(screen.getByRole('button', { name: 'Europe' }).getAttribute('aria-pressed')).toBe('true');
     unmount();                                                    // a refresh
     render(<App />);
+    expect(see('Flag').checked).toBe(true);
+    expect(screen.getByRole('button', { name: 'Europe' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'World' }).getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('falls back to the defaults when the saved choices are damaged', () => {
+    localStorage.setItem('whereabouts:settings:v1', JSON.stringify({ clue: 'nonsense', regions: ['Atlantis'], categories: 7 }));
+    render(<App />);
     expect(see('Outline').checked).toBe(true);
     expect(screen.getByRole('button', { name: 'World' }).getAttribute('aria-pressed')).toBe('true');
-    // Only results are remembered (streaks, daily), never the choices made on the home page.
-    expect(localStorage.getItem('whereabouts:stats:v1') ?? '').not.toMatch(/Europe|flag|clue/);
+    localStorage.setItem('whereabouts:settings:v1', '{not json');
+    cleanup();
+    render(<App />);
+    expect(see('Outline').checked).toBe(true);
+  });
+});
+
+describe('two tabs', () => {
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  it('a daily started in another tab cannot be started here', async () => {
+    const user = userEvent.setup();
+    render(<App />);                                              // this tab loaded before the other one played
+    const stats = JSON.parse(localStorage.getItem('whereabouts:stats:v1') ?? '{"daily":{}}');
+    stats.daily = { [today()]: { outline: { mode: 'outline', score: 3, max: 10, marks: '🟩', ms: 1000, partial: true } } };
+    localStorage.setItem('whereabouts:stats:v1', JSON.stringify(stats));
+    await user.click(screen.getAllByRole('button', { name: /Play today.s Outline challenge/ })[0]);
+    expect(screen.queryByRole('button', { name: 'End game' })).toBeNull();   // did not start
+  });
+
+  it('shows what another tab saved when the storage event arrives', async () => {
+    render(<App />);
+    const stats = { bestStreak: 4, bests: {}, daily: {}, life: { answered: 0, correct: 0, ms: 0 } };
+    localStorage.setItem('whereabouts:stats:v1', JSON.stringify(stats));
+    window.dispatchEvent(new StorageEvent('storage', { key: 'whereabouts:stats:v1' }));
+    expect(await screen.findByText(/Best streak: 4 in a row/)).toBeTruthy();
   });
 });
 

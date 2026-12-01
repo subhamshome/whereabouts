@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import countries from '../data/countries.json';
+import { loadCountries } from '../data/outlines.js';
 import { createDailySession, seededRng, dateKey, marksFor, shareText, dailyShareText, DAILY_LENGTH } from './daily.js';
 import { emptyStats, recordGame, recordDaily, dailyStreak, dayEntries, shiftDay, settingsKey } from './stats.js';
 import { createSession, submit, skip, next, currentCountry } from './session.js';
+
+const countries = await loadCountries();
 
 describe('daily challenge', () => {
   it('gives the same ten places for the same day and a different set on another day', () => {

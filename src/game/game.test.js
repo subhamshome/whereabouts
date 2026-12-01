@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import countries from '../data/countries.json';
+import { loadCountries } from '../data/outlines.js';
 import { normalize } from './normalize.js';
 import { buildIndex, checkAnswer, hintFor } from './matcher.js';
 import { buildDeck, choicesFor, playable } from './deck.js';
 import { createSession, currentCountry, submit, skip, next, useHint, reviewMissed } from './session.js';
 
+const countries = await loadCountries();
 const by = (iso3) => countries.find((c) => c.iso3 === iso3);
 const index = buildIndex(countries);
 const ok = (input, iso3, field = 'country') => checkAnswer(input, by(iso3), field, index);
@@ -162,6 +163,7 @@ describe('countries with several capitals', () => {
 import { suggest } from './matcher.js';
 import { suggestionsFor } from './session.js';
 import { editDistance } from './normalize.js';
+
 
 describe('did you mean', () => {
   const sug = (typed, field = 'country') => suggest(typed, field, index)?.label ?? null;
